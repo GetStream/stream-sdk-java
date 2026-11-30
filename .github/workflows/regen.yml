@@ -211,8 +211,8 @@ jobs:
           # Keeps the fields of schemas and operations present in both specs; a new or removed one stands for its own fields.
           kept() { while read -r f; do if grep -Eqx "(type|op) ${f%%.*}" "$RUNNER_TEMP/old" && grep -Eqx "(type|op) ${f%%.*}" "$RUNNER_TEMP/new"; then echo "$f"; fi; done; }
           group() { awk -F. -v word="$1" '{ f[$1] = (f[$1] ? f[$1] ", " : "") $2 } END { for (t in f) print f[t] " " word " " t }' | sort; }
-          # The approved wire breaking changes the new spec brings, as chat allowlisted them, one "ticket TAB line" each. With lines on both sides it diffs the lines, since chat may append one under a header an earlier tag published; against a current spec from before the lines, it takes the lines of each new ticket. A new go ticket has no Java lines, so the Breaking changes check leaves it to a human, as it does a new spec without lines.
-          pairs() { yq -r '.info."x-stream-breaking-change-lines" // {} | to_entries | .[] | .key as $t | (.value.wire // [])[] | $t + "\t" + .' "$RUNNER_TEMP/$1.yaml"; }
+          # The approved breaking changes the new spec brings, as chat allowlisted them, one "ticket TAB line" each: its wire lines and its stream-sdk-java sdk lines. With lines on both sides it diffs the lines, since chat may append one under a header an earlier tag published; against a current spec from before the lines, it takes the lines of each new ticket. A new go ticket has no Java lines, so the Breaking changes check leaves it to a human, as it does a new spec without lines.
+          pairs() { yq -r '.info."x-stream-breaking-change-lines" // {} | to_entries | .[] | .key as $t | (.value.wire // []) + (.value.sdk // [] | map(select(test("^stream-sdk-java ")))) | .[] | $t + "\t" + .' "$RUNNER_TEMP/$1.yaml"; }
           tickets() { yq -r '.info."x-stream-breaking-changes" | (.wire // []) + (.go // []) | .[]' "$RUNNER_TEMP/$1.yaml"; }
           : > "$RUNNER_TEMP/breaking"
           if yq -e '.info."x-stream-breaking-change-lines"' "$RUNNER_TEMP/$current.yaml" > /dev/null 2>&1; then
@@ -220,14 +220,16 @@ jobs:
           elif yq -e '.info."x-stream-breaking-changes"' "$RUNNER_TEMP/$current.yaml" > /dev/null 2>&1; then
             pairs "$TAG" | awk -F'\t' 'FILENAME != "-" { old[$0]; next } !($1 in old)' <(tickets "$current") - > "$RUNNER_TEMP/breaking"
           fi
-          # One entry per schema or endpoint: "Schema: change; change". The list stops well below GitHub's 65,536-character PR body. release-please keeps one BREAKING CHANGE footer per entry, and only its last line.
+          # One entry per schema, endpoint or Java class: "Schema: change; change", with an sdk line's repo and file left out. An sdk line goes in backticks, since markdown drops Java generics as HTML tags, and is left out when it removes a method or type the inventory already removes. The list stops well below GitHub's 65,536-character PR body. release-please keeps one BREAKING CHANGE footer per entry, and only its last line.
           breaking() {
             cut -f2 "$RUNNER_TEMP/breaking" | sort -u \
               | awk '
-                  match($0, /^(GET|POST|PUT|PATCH|DELETE) [^ ]+ /) { t = substr($0, 1, RLENGTH - 1); g[t] = ((t in g) ? g[t] "; " : t ": ") substr($0, RLENGTH + 1); next }
-                  match($0, /'\''[A-Z][A-Za-z0-9_]*\//) { t = substr($0, RSTART + 1, RLENGTH - 2); g[t] = ((t in g) ? g[t] "; " : "") $0; next }
+                  FILENAME != "-" { gone[$0]; next }
+                  sub(/^stream-sdk-java /, "") { sub(/^[^ ]+: /, ""); t = $0; sub(/^type /, "", t); sub(/[.( ].*/, "", t); m = $0; sub(/\(.*/, "", m); sub(/.*\./, "", m); if (/ removed$/ && ((/^type / ? "type " t : "op " m) in gone)) next; p = (t in g) ? g[t] "; " : ""; g[t] = p "`" $0 "`"; next }
+                  match($0, /^(GET|POST|PUT|PATCH|DELETE) [^ ]+ /) { t = substr($0, 1, RLENGTH - 1); p = (t in g) ? g[t] "; " : t ": "; g[t] = p substr($0, RLENGTH + 1); next }
+                  match($0, /'\''[A-Z][A-Za-z0-9_]*\//) { t = substr($0, RSTART + 1, RLENGTH - 2); p = (t in g) ? g[t] "; " : ""; g[t] = p $0; next }
                   { g[$0] = $0 }
-                  END { for (t in g) print t "\t" g[t] }' \
+                  END { for (t in g) print t "\t" g[t] }' <(comm -23 "$RUNNER_TEMP/old" "$RUNNER_TEMP/new") - \
               | sort | awk -F'\t' '{ e = sprintf("feat: change %s\n\nBREAKING CHANGE: %s\n", $1, $2); if (size + length(e) > 40000) { more++; next } size += length(e); printf "%s", e }
                   END { if (more) printf "feat: change %d more APIs\n\nBREAKING CHANGE: %d more API changes are left out to fit the PR body\n", more, more }'
           }
