@@ -21,8 +21,8 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
           NOT_BREAKING: ${{ contains(github.event.pull_request.labels.*.name, 'sdk-not-breaking') }}
-          # wire applies to every SDK. go tickets carry no Java lines, so each one waits for a human to judge it here rather than pass unseen.
-          LISTS: (.wire // []) + (.go // [])
+          # The tickets the regen writes footers for: wire applies to every SDK, an sdk ticket only with a stream-sdk-java line.
+          LINED: .info as $i | ($i."x-stream-breaking-changes".wire // []) + [$i."x-stream-breaking-change-lines" // {} | to_entries | .[] | select(.value.sdk // [] | any_c(test("^stream-sdk-java "))) | .key]
         run: |
           set -euo pipefail
           # A fork's head commit resolves through this repository too. A 404 leaves the file empty: the commit predates .spec-version.
@@ -43,8 +43,9 @@ jobs:
           if ! [[ $new =~ $tag_re ]]; then echo "::warning::.spec-version names no protocol tag ($new), so it cannot be compared"; exit 0; fi
           [[ $old =~ $tag_re ]] || old=
 
+          # go tickets carry no Java lines, so each one waits for a human to judge it here rather than pass unseen.
+          expr="($LINED) + (.info.\"x-stream-breaking-changes\".go // []) | unique | .[]"
           # Sets kind to the YAML type of the tag's list. Only a missing list is tolerated; any other shape or a yq error fails the step.
-          expr=".info.\"x-stream-breaking-changes\" | $LISTS | unique | .[]"
           list() {
             curl -fsSL "https://raw.githubusercontent.com/GetStream/protocol/$1/openapi/v2/serverside-api.yaml" -o "$RUNNER_TEMP/spec.yaml" || { echo "::error::could not download the $1 spec"; exit 1; }
             kind=$(yq '.info."x-stream-breaking-changes" | tag' "$RUNNER_TEMP/spec.yaml")
@@ -79,9 +80,9 @@ jobs:
           bang='^[a-z]+(\([^)]*\))?!:'
           hold="If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
           if [[ $TITLE =~ $bang ]]; then
-            # The regen writes footers from wire lines only, so a `!` speaks for no other added ticket until a human names it here.
+            # A `!` speaks for no added ticket outside LINED until a human names it here.
             unlined=
-            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r '.info."x-stream-breaking-changes".wire // [] | .[]' "$RUNNER_TEMP/spec.yaml" | sort))
+            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r "$LINED | .[]" "$RUNNER_TEMP/spec.yaml" | sort))
             missing=$(while read -r ticket; do [ -z "$ticket" ] || [[ $BODY == *"$ticket"* ]] || echo "$ticket"; done <<< "$unlined")
             if [ -z "$missing" ]; then echo "the title marks a major"; exit 0; fi
             echo "::error::The title marks a major, but no footer covers ${missing//$'\n'/, }, which has no Java lines. Name each in the PR body once you have judged it, with a BREAKING CHANGE footer if it breaks this SDK."
