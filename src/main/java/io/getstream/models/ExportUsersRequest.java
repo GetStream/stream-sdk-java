@@ -36,6 +36,14 @@ public class ExportUsersRequest {
   private Date messagesTo;
 
   @Nullable
+  @JsonProperty("redact_ids")
+  private Boolean redactIds;
+
+  @Nullable
+  @JsonProperty("redact_salt")
+  private String redactSalt;
+
+  @Nullable
   @JsonProperty("channel_cids")
   private List<String> channelCids;
 }
