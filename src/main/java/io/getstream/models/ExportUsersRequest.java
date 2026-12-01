@@ -28,6 +28,18 @@ public class ExportUsersRequest {
   private List<String> userIds;
 
   @Nullable
+  @JsonProperty("direction")
+  private String direction;
+
+  @Nullable
+  @JsonProperty("exclude_soft_deleted_channels")
+  private Boolean excludeSoftDeletedChannels;
+
+  @Nullable
+  @JsonProperty("exclude_soft_deleted_messages")
+  private Boolean excludeSoftDeletedMessages;
+
+  @Nullable
   @JsonProperty("messages_from")
   private Date messagesFrom;
 
