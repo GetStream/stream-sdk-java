@@ -143,6 +143,10 @@ public class ChannelConfig {
   private List<String> markTypes;
 
   @Nullable
+  @JsonProperty("auto_translation")
+  private AutoTranslationConfig autoTranslation;
+
+  @Nullable
   @JsonProperty("automod_thresholds")
   private Thresholds automodThresholds;
 

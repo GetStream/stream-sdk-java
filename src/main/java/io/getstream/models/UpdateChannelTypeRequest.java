@@ -165,6 +165,10 @@ public class UpdateChannelTypeRequest {
   private List<PolicyRequest> permissions;
 
   @Nullable
+  @JsonProperty("auto_translation")
+  private AutoTranslationConfig autoTranslation;
+
+  @Nullable
   @JsonProperty("automod_thresholds")
   private Thresholds automodThresholds;
 
