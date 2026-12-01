@@ -85,6 +85,10 @@ public class ChannelConfigOverrides {
   private List<String> commands;
 
   @Nullable
+  @JsonProperty("auto_translation")
+  private AutoTranslationConfig autoTranslation;
+
+  @Nullable
   @JsonProperty("chat_preferences")
   private ChatPreferences chatPreferences;
 

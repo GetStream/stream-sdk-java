@@ -138,6 +138,7 @@ import io.getstream.models.MessageDeletedEvent;
 import io.getstream.models.MessageFlaggedEvent;
 import io.getstream.models.MessageNewEvent;
 import io.getstream.models.MessageReadEvent;
+import io.getstream.models.MessageSchemaViolationEvent;
 import io.getstream.models.MessageUnblockedEvent;
 import io.getstream.models.MessageUndeletedEvent;
 import io.getstream.models.MessageUpdatedEvent;
@@ -162,6 +163,7 @@ import io.getstream.models.PollVoteChangedEvent;
 import io.getstream.models.PollVoteRemovedEvent;
 import io.getstream.models.ReactionDeletedEvent;
 import io.getstream.models.ReactionNewEvent;
+import io.getstream.models.ReactionSchemaViolationEvent;
 import io.getstream.models.ReactionUpdatedEvent;
 import io.getstream.models.ReminderCreatedEvent;
 import io.getstream.models.ReminderDeletedEvent;
@@ -378,6 +380,7 @@ public class Webhook {
     public static final String MESSAGE_NEW = "message.new";
     public static final String MESSAGE_PENDING = "message.pending";
     public static final String MESSAGE_READ = "message.read";
+    public static final String MESSAGE_SCHEMA_VIOLATION = "message.schema_violation";
     public static final String MESSAGE_UNBLOCKED = "message.unblocked";
     public static final String MESSAGE_UNDELETED = "message.undeleted";
     public static final String MESSAGE_UPDATED = "message.updated";
@@ -402,6 +405,7 @@ public class Webhook {
     public static final String POLL_VOTE_REMOVED = "poll.vote_removed";
     public static final String REACTION_DELETED = "reaction.deleted";
     public static final String REACTION_NEW = "reaction.new";
+    public static final String REACTION_SCHEMA_VIOLATION = "reaction.schema_violation";
     public static final String REACTION_UPDATED = "reaction.updated";
     public static final String REMINDER_CREATED = "reminder.created";
     public static final String REMINDER_DELETED = "reminder.deleted";
@@ -808,6 +812,8 @@ public class Webhook {
         return PendingMessageEvent.class;
       case "message.read":
         return MessageReadEvent.class;
+      case "message.schema_violation":
+        return MessageSchemaViolationEvent.class;
       case "message.unblocked":
         return MessageUnblockedEvent.class;
       case "message.undeleted":
@@ -852,6 +858,8 @@ public class Webhook {
         return ReactionDeletedEvent.class;
       case "reaction.new":
         return ReactionNewEvent.class;
+      case "reaction.schema_violation":
+        return ReactionSchemaViolationEvent.class;
       case "reaction.updated":
         return ReactionUpdatedEvent.class;
       case "reminder.created":
