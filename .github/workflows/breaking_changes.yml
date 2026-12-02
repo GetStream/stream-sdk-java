@@ -131,8 +131,11 @@ jobs:
           # -m keeps source-only breaks, such as a changed generic type, that --only-incompatible drops. Added methods are skipped: callers use the service interfaces and never implement them. So are model constructors: Lombok's all-args constructor changes with every added field, and callers build models with the builder.
           java -jar "$RUNNER_TEMP/japicmp.jar" -o "$RUNNER_TEMP"/base/build/libs/*.jar -n build/libs/*.jar -m --ignore-missing-classes \
             | awk '
-                /^[^\t]/ { c = $0; sub(/ +\(.*$/, "", c); sub(/.* /, "", c) }
+                /^[^\t]/ { c = $0; sub(/  \(.*$/, "", c); h = c; sub(/.* /, "", c) }
                 /^---[!*] REMOVED / { print "removed " c }
+                # A class-level change, such as a class made final or package-private, shows only on its header, as "(<- old)".
+                /^(\*\*\*|===)[!*] / && h ~ /\(<-/ { print c ": " h }
+                /^\t+GENERIC TEMPLATES: (\*\*\*|---)/ { l = $0; sub(/^\t+/, "", l); print c ": " l }
                 /^\t+(===|\*\*\*|---)[!*] / && !(c ~ /^io\.getstream\.models\./ && /CONSTRUCTOR/) { l = $0; sub(/^\t+/, "", l); print c ": " l }
               ' > "$RUNNER_TEMP/incompatible"
           if [ ! -s "$RUNNER_TEMP/incompatible" ]; then echo "the public API stays compatible"; exit 0; fi
