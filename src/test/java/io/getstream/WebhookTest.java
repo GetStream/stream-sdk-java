@@ -234,6 +234,7 @@ public class WebhookTest {
     "ingress.error, IngressErrorEvent",
     "ingress.started, IngressStartedEvent",
     "ingress.stopped, IngressStoppedEvent",
+    "ingress.stream_key.rejected, IngressStreamKeyRejectedEvent",
     "member.added, MemberAddedEvent",
     "member.removed, MemberRemovedEvent",
     "member.updated, MemberUpdatedEvent",

@@ -1354,6 +1354,93 @@ public class VideoImpl {
   }
 
   @NotNull
+  public StreamRequest<CreateIngressStreamKeyResponse> createIngressStreamKey(
+      CreateIngressStreamKeyRequest request) throws StreamException {
+
+    return new StreamRequest<CreateIngressStreamKeyResponse>(
+        client,
+        "POST",
+        "/api/v2/video/ingress/stream_keys",
+        request,
+        null,
+        new TypeReference<CreateIngressStreamKeyResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<DeleteIngressStreamKeyResponse> deleteIngressStreamKey(
+      @NotNull String id, DeleteIngressStreamKeyRequest request) throws StreamException {
+    var pathParams = Map.of("id", id);
+
+    return new StreamRequest<DeleteIngressStreamKeyResponse>(
+        client,
+        "DELETE",
+        "/api/v2/video/ingress/stream_keys/{id}",
+        request,
+        pathParams,
+        new TypeReference<DeleteIngressStreamKeyResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<DeleteIngressStreamKeyResponse> deleteIngressStreamKey(@NotNull String id)
+      throws StreamException {
+    return deleteIngressStreamKey(id, new DeleteIngressStreamKeyRequest());
+  }
+
+  @NotNull
+  public StreamRequest<GetIngressStreamKeyResponse> getIngressStreamKey(
+      @NotNull String id, GetIngressStreamKeyRequest request) throws StreamException {
+    var pathParams = Map.of("id", id);
+
+    return new StreamRequest<GetIngressStreamKeyResponse>(
+        client,
+        "GET",
+        "/api/v2/video/ingress/stream_keys/{id}",
+        request,
+        pathParams,
+        new TypeReference<GetIngressStreamKeyResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<GetIngressStreamKeyResponse> getIngressStreamKey(@NotNull String id)
+      throws StreamException {
+    return getIngressStreamKey(id, new GetIngressStreamKeyRequest());
+  }
+
+  @NotNull
+  public StreamRequest<UnbindIngressStreamKeyResponse> unbindIngressStreamKey(
+      @NotNull String id, UnbindIngressStreamKeyRequest request) throws StreamException {
+    var pathParams = Map.of("id", id);
+
+    return new StreamRequest<UnbindIngressStreamKeyResponse>(
+        client,
+        "DELETE",
+        "/api/v2/video/ingress/stream_keys/{id}/binding",
+        request,
+        pathParams,
+        new TypeReference<UnbindIngressStreamKeyResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<UnbindIngressStreamKeyResponse> unbindIngressStreamKey(@NotNull String id)
+      throws StreamException {
+    return unbindIngressStreamKey(id, new UnbindIngressStreamKeyRequest());
+  }
+
+  @NotNull
+  public StreamRequest<BindIngressStreamKeyResponse> bindIngressStreamKey(
+      @NotNull String id, BindIngressStreamKeyRequest request) throws StreamException {
+    var pathParams = Map.of("id", id);
+
+    return new StreamRequest<BindIngressStreamKeyResponse>(
+        client,
+        "PUT",
+        "/api/v2/video/ingress/stream_keys/{id}/binding",
+        request,
+        pathParams,
+        new TypeReference<BindIngressStreamKeyResponse>() {});
+  }
+
+  @NotNull
   public StreamRequest<ResolveSipAuthResponse> resolveSipAuth(ResolveSipAuthRequest request)
       throws StreamException {
 

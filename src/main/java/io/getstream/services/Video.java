@@ -524,6 +524,38 @@ public interface Video {
   public StreamRequest<GetEdgesResponse> getEdges() throws StreamException;
 
   @NotNull
+  public StreamRequest<CreateIngressStreamKeyResponse> createIngressStreamKey(
+      CreateIngressStreamKeyRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<DeleteIngressStreamKeyResponse> deleteIngressStreamKey(
+      @NotNull String id, DeleteIngressStreamKeyRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<DeleteIngressStreamKeyResponse> deleteIngressStreamKey(@NotNull String id)
+      throws StreamException;
+
+  @NotNull
+  public StreamRequest<GetIngressStreamKeyResponse> getIngressStreamKey(
+      @NotNull String id, GetIngressStreamKeyRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<GetIngressStreamKeyResponse> getIngressStreamKey(@NotNull String id)
+      throws StreamException;
+
+  @NotNull
+  public StreamRequest<UnbindIngressStreamKeyResponse> unbindIngressStreamKey(
+      @NotNull String id, UnbindIngressStreamKeyRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<UnbindIngressStreamKeyResponse> unbindIngressStreamKey(@NotNull String id)
+      throws StreamException;
+
+  @NotNull
+  public StreamRequest<BindIngressStreamKeyResponse> bindIngressStreamKey(
+      @NotNull String id, BindIngressStreamKeyRequest request) throws StreamException;
+
+  @NotNull
   public StreamRequest<ResolveSipAuthResponse> resolveSipAuth(ResolveSipAuthRequest request)
       throws StreamException;
 

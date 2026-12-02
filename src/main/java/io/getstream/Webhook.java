@@ -129,6 +129,7 @@ import io.getstream.models.FollowUpdatedEvent;
 import io.getstream.models.IngressErrorEvent;
 import io.getstream.models.IngressStartedEvent;
 import io.getstream.models.IngressStoppedEvent;
+import io.getstream.models.IngressStreamKeyRejectedEvent;
 import io.getstream.models.KickedUserEvent;
 import io.getstream.models.MaxStreakChangedEvent;
 import io.getstream.models.MemberAddedEvent;
@@ -372,6 +373,7 @@ public class Webhook {
     public static final String INGRESS_ERROR = "ingress.error";
     public static final String INGRESS_STARTED = "ingress.started";
     public static final String INGRESS_STOPPED = "ingress.stopped";
+    public static final String INGRESS_STREAM_KEY_REJECTED = "ingress.stream_key.rejected";
     public static final String MEMBER_ADDED = "member.added";
     public static final String MEMBER_REMOVED = "member.removed";
     public static final String MEMBER_UPDATED = "member.updated";
@@ -796,6 +798,8 @@ public class Webhook {
         return IngressStartedEvent.class;
       case "ingress.stopped":
         return IngressStoppedEvent.class;
+      case "ingress.stream_key.rejected":
+        return IngressStreamKeyRejectedEvent.class;
       case "member.added":
         return MemberAddedEvent.class;
       case "member.removed":
