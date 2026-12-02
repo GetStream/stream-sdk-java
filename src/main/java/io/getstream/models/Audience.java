@@ -59,4 +59,8 @@ public class Audience {
   @Nullable
   @JsonProperty("shape")
   private String shape;
+
+  @Nullable
+  @JsonProperty("concurrency_max_by_5min")
+  private ConcurrencyBuckets concurrencyMaxBy5min;
 }
