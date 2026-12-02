@@ -27,6 +27,10 @@ public class AttachmentTranscriptResponse {
   private String error;
 
   @Nullable
+  @JsonProperty("status")
+  private String status;
+
+  @Nullable
   @JsonProperty("text")
   private String text;
 
