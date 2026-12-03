@@ -43,4 +43,8 @@ public class AIVideoConfigResponse {
   @Nullable
   @JsonProperty("audio_config")
   private AIAudioConfigResponse audioConfig;
+
+  @Nullable
+  @JsonProperty("keyframe_config")
+  private KeyframeConfigResponse keyframeConfig;
 }
