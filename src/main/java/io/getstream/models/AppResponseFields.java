@@ -52,6 +52,9 @@ public class AppResponseFields {
   @JsonProperty("disable_permissions_checks")
   private Boolean disablePermissionsChecks;
 
+  @JsonProperty("enable_hook_payload_compression")
+  private Boolean enableHookPayloadCompression;
+
   @JsonProperty("enforce_unique_usernames")
   private String enforceUniqueUsernames;
 
