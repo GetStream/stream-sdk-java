@@ -55,6 +55,12 @@ public class CreateChannelTypeResponse {
   @JsonProperty("max_message_length")
   private Integer maxMessageLength;
 
+  @JsonProperty("message_delete_window")
+  private Integer messageDeleteWindow;
+
+  @JsonProperty("message_edit_window")
+  private Integer messageEditWindow;
+
   @JsonProperty("message_retention")
   private String messageRetention;
 

@@ -65,6 +65,14 @@ public class CreateChannelTypeRequest {
   private Boolean markMessagesPending;
 
   @Nullable
+  @JsonProperty("message_delete_window")
+  private Integer messageDeleteWindow;
+
+  @Nullable
+  @JsonProperty("message_edit_window")
+  private Integer messageEditWindow;
+
+  @Nullable
   @JsonProperty("message_retention")
   private String messageRetention;
 
