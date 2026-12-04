@@ -64,4 +64,8 @@ public class PublisherSession {
   @Nullable
   @JsonProperty("encoding")
   private EncodingProfile encoding;
+
+  @Nullable
+  @JsonProperty("published_tracks")
+  private PublishedTracks publishedTracks;
 }
