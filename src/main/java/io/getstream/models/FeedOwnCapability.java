@@ -21,6 +21,7 @@ public final class FeedOwnCapability {
   public static final String ADD_ACTIVITY_REACTION = "add-activity-reaction";
   public static final String ADD_COMMENT = "add-comment";
   public static final String ADD_COMMENT_REACTION = "add-comment-reaction";
+  public static final String BAN_FEED_MEMBER = "ban-feed-member";
   public static final String CREATE_FEED = "create-feed";
   public static final String DELETE_ANY_ACTIVITY = "delete-any-activity";
   public static final String DELETE_ANY_COMMENT = "delete-any-comment";
