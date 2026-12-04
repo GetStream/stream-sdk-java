@@ -14,6 +14,7 @@ package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
 @lombok.Builder
@@ -32,4 +33,8 @@ public class SourceHealth {
 
   @JsonProperty("publisher_sessions")
   private List<PublisherSession> publisherSessions;
+
+  @Nullable
+  @JsonProperty("screenshare_used")
+  private Boolean screenshareUsed;
 }

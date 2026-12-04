@@ -14,6 +14,7 @@ package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
 @lombok.Builder
@@ -56,4 +57,8 @@ public class BroadcastDailyRollup {
 
   @JsonProperty("poor_viewers_by_cause")
   private PoorByCause poorViewersByCause;
+
+  @Nullable
+  @JsonProperty("broadcasts_with_screenshare")
+  private Integer broadcastsWithScreenshare;
 }
