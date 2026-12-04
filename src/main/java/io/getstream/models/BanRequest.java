@@ -15,7 +15,7 @@ package io.getstream.models;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.jetbrains.annotations.Nullable;
 
-/** Ban Ban a user from a channel or the entire app */
+/** Ban Ban a user from a feed, channel or the entire app */
 @lombok.Data
 @lombok.Builder
 @lombok.NoArgsConstructor
@@ -48,6 +48,10 @@ public class BanRequest {
   @Nullable
   @JsonProperty("delete_reactions")
   private Boolean deleteReactions;
+
+  @Nullable
+  @JsonProperty("feed_fid")
+  private String feedFid;
 
   @Nullable
   @JsonProperty("ip_ban")
