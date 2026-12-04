@@ -40,6 +40,8 @@ All notable changes to this project will be documented in this file. See [standa
 * add direction, excludeSoftDeletedChannels, excludeSoftDeletedMessages to ExportUsersRequest ([c03decf](https://github.com/GetStream/stream-sdk-java/commit/c03decf2666beab862048809afbe30e4d86ada8d))
 * add disableReviewQueue to ModerationDashboardPreferences ([0d8c6ea](https://github.com/GetStream/stream-sdk-java/commit/0d8c6eae5b3257f4c4e382d8d1cd2e11b7e83c45))
 * add enableHookPayloadCompression to AppResponseFields ([f7fffd8](https://github.com/GetStream/stream-sdk-java/commit/f7fffd88048ee743e687a33700cffa75ef326322))
+* add feedFid to BanRequest ([70729bb](https://github.com/GetStream/stream-sdk-java/commit/70729bb9eebc75d5c6c6babd1aa9cc9a8e701ae4))
+* add feedFid to unban ([70729bb](https://github.com/GetStream/stream-sdk-java/commit/70729bb9eebc75d5c6c6babd1aa9cc9a8e701ae4))
 * add filterConditions to FeedsPolicyConfig ([680da52](https://github.com/GetStream/stream-sdk-java/commit/680da522d91dd3a33b97c731822e6d656e4c14f6))
 * add filterConditions to MarkChannelsReadRequest ([3c84779](https://github.com/GetStream/stream-sdk-java/commit/3c84779b898407b478b901c047e1b73e189ddabf))
 * add filterConditions to SetFeedsRetentionPolicyRequest ([680da52](https://github.com/GetStream/stream-sdk-java/commit/680da522d91dd3a33b97c731822e6d656e4c14f6))
@@ -61,6 +63,7 @@ All notable changes to this project will be documented in this file. See [standa
 * add messageSchema to UpdateAppRequest ([680da52](https://github.com/GetStream/stream-sdk-java/commit/680da522d91dd3a33b97c731822e6d656e4c14f6))
 * add next to GetBlockedUsersResponse ([3c84779](https://github.com/GetStream/stream-sdk-java/commit/3c84779b898407b478b901c047e1b73e189ddabf))
 * add publishedTracks to PublisherSession ([c698555](https://github.com/GetStream/stream-sdk-java/commit/c698555b8d2e39fdc676d4ba632250b7fe84b160))
+* add queryFeedBans ([70729bb](https://github.com/GetStream/stream-sdk-java/commit/70729bb9eebc75d5c6c6babd1aa9cc9a8e701ae4))
 * add queryFeedsEngagementStats ([680da52](https://github.com/GetStream/stream-sdk-java/commit/680da522d91dd3a33b97c731822e6d656e4c14f6))
 * add redactIds, redactSalt to ExportUsersRequest ([8bb6ea3](https://github.com/GetStream/stream-sdk-java/commit/8bb6ea3586b2d09eaf1de2aaf7eea002f0543987))
 * add requestID to ActivityFeedbackRequest ([680da52](https://github.com/GetStream/stream-sdk-java/commit/680da522d91dd3a33b97c731822e6d656e4c14f6))
@@ -71,7 +74,6 @@ All notable changes to this project will be documented in this file. See [standa
 * add webhook event IngressStreamKeyRejectedEvent ([61ae4a8](https://github.com/GetStream/stream-sdk-java/commit/61ae4a8569750f74e1ee1178ecb44464be6c4ffc))
 * add webhook event MessageSchemaViolationEvent ([0461b9e](https://github.com/GetStream/stream-sdk-java/commit/0461b9ebca22cdeb38410c010021ca54a2c3142d))
 * add webhook event ReactionSchemaViolationEvent ([0461b9e](https://github.com/GetStream/stream-sdk-java/commit/0461b9ebca22cdeb38410c010021ca54a2c3142d))
-* regenerate client from openapi-v241.37.4 ([#194](https://github.com/GetStream/stream-sdk-java/issues/194)) ([70729bb](https://github.com/GetStream/stream-sdk-java/commit/70729bb9eebc75d5c6c6babd1aa9cc9a8e701ae4))
 
 
 ### Bug Fixes
