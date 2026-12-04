@@ -84,7 +84,7 @@ If you are currently using [`stream-chat-java`](https://github.com/GetStream/str
 
 ✨ With an AI coding agent, the `/stream-backend` skill ports your integration call by call: it inventories every legacy call site, keeps behavior identical where it can, and lists by file and line the calls that change or need your decision, for you to review before you ship. It comes with the [agent skills](#build-with-ai-coding-agents). See [stream-backend](https://github.com/GetStream/agent-skills/tree/main/skills/stream-backend).
 
-## ✨ Getting started
+## Getting started
 
 ### Configuration
 
