@@ -85,6 +85,15 @@ public class Feed {
     return this.pinActivity(activityID, new PinActivityRequest());
   }
 
+  public StreamResponse<QueryFeedBansResponse> queryFeedBans(QueryFeedBansRequest request)
+      throws StreamException {
+    return service.queryFeedBans(this.feedGroup, this.feedID, request).execute();
+  }
+
+  public StreamResponse<QueryFeedBansResponse> queryFeedBans() throws StreamException {
+    return this.queryFeedBans(new QueryFeedBansRequest());
+  }
+
   public StreamResponse<ChangeFeedVisibilityResponse> changeFeedVisibility(
       ChangeFeedVisibilityRequest request) throws StreamException {
     return service.changeFeedVisibility(this.feedGroup, this.feedID, request).execute();

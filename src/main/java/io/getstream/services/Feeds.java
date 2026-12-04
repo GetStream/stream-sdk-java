@@ -463,6 +463,15 @@ public interface Feeds {
       throws StreamException;
 
   @NotNull
+  public StreamRequest<QueryFeedBansResponse> queryFeedBans(
+      @NotNull String feedGroupID, @NotNull String feedID, QueryFeedBansRequest request)
+      throws StreamException;
+
+  @NotNull
+  public StreamRequest<QueryFeedBansResponse> queryFeedBans(
+      @NotNull String feedGroupID, @NotNull String feedID) throws StreamException;
+
+  @NotNull
   public StreamRequest<ChangeFeedVisibilityResponse> changeFeedVisibility(
       @NotNull String feedGroupID, @NotNull String feedID, ChangeFeedVisibilityRequest request)
       throws StreamException;
