@@ -61,4 +61,8 @@ public class BroadcastDailyRollup {
   @Nullable
   @JsonProperty("broadcasts_with_screenshare")
   private Integer broadcastsWithScreenshare;
+
+  @Nullable
+  @JsonProperty("received_resolution")
+  private RollupReceivedResolution receivedResolution;
 }

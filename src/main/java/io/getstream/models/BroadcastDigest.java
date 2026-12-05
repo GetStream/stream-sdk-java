@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
 @lombok.Builder
@@ -49,4 +50,8 @@ public class BroadcastDigest {
 
   @JsonProperty("viewers")
   private ViewerBehavior viewers;
+
+  @Nullable
+  @JsonProperty("received_resolution")
+  private ReceivedResolution receivedResolution;
 }
