@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [11.5.0](https://github.com/GetStream/stream-sdk-java/compare/11.4.0...11.5.0) (2026-12-05)
+
+
+### Features
+
+* add receivedResolution to BroadcastDailyRollup ([0fd8553](https://github.com/GetStream/stream-sdk-java/commit/0fd85531110f67733295763e78d475f71c1175b8))
+* add receivedResolution to BroadcastDigest ([0fd8553](https://github.com/GetStream/stream-sdk-java/commit/0fd85531110f67733295763e78d475f71c1175b8))
+
 ## [11.4.0](https://github.com/GetStream/stream-sdk-java/compare/11.3.0...11.4.0) (2026-12-04)
 
 
