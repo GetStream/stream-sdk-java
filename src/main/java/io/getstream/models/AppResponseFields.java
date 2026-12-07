@@ -88,6 +88,10 @@ public class AppResponseFields {
   @JsonProperty("moderation_enabled")
   private Boolean moderationEnabled;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("moderation_keyframe_video_enabled")
   private Boolean moderationKeyframeVideoEnabled;
 
