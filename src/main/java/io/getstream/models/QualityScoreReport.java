@@ -21,6 +21,9 @@ import java.util.List;
 @lombok.AllArgsConstructor
 public class QualityScoreReport {
 
+  @JsonProperty("scheme")
+  private String scheme;
+
   @JsonProperty("histogram")
   private List<ReportByHistogramBucket> histogram;
 }

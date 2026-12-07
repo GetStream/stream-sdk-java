@@ -59,6 +59,10 @@ public class CallStatsParticipantCounts {
   private Integer callEventCount;
 
   @Nullable
+  @JsonProperty("cq_grade")
+  private String cqGrade;
+
+  @Nullable
   @JsonProperty("cq_score")
   private Integer cqScore;
 
