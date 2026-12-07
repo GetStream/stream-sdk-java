@@ -35,6 +35,10 @@ public class BroadcastSegment {
   @JsonProperty("p5_quality_score")
   private Double p5QualityScore;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @Nullable
   @JsonProperty("poor_pct")
   private Double poorPct;
@@ -42,6 +46,10 @@ public class BroadcastSegment {
   @Nullable
   @JsonProperty("share_pct")
   private Double sharePct;
+
+  @Nullable
+  @JsonProperty("unstable_pct")
+  private Double unstablePct;
 
   @Nullable
   @JsonProperty("watch_share_pct")

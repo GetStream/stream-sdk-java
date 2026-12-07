@@ -14,6 +14,7 @@ package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
@@ -42,6 +43,10 @@ public class CallStatsParticipantSession {
   @Nullable
   @JsonProperty("cq_grade")
   private String cqGrade;
+
+  @Nullable
+  @JsonProperty("cq_network_score")
+  private Integer cqNetworkScore;
 
   @Nullable
   @JsonProperty("cq_score")
@@ -106,6 +111,10 @@ public class CallStatsParticipantSession {
   @Nullable
   @JsonProperty("webrtc_version")
   private String webrtcVersion;
+
+  @Nullable
+  @JsonProperty("cq_affected_by")
+  private List<String> cqAffectedBy;
 
   @Nullable
   @JsonProperty("location")

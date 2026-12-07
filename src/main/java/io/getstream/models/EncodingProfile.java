@@ -77,4 +77,8 @@ public class EncodingProfile {
   @Nullable
   @JsonProperty("simulcast_layers")
   private Integer simulcastLayers;
+
+  @Nullable
+  @JsonProperty("video")
+  private String video;
 }

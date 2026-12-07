@@ -30,7 +30,15 @@ public class TopBroadcast {
   @JsonProperty("peak_concurrent_viewers")
   private Integer peakConcurrentViewers;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @Nullable
   @JsonProperty("poor_pct")
   private Double poorPct;
+
+  @Nullable
+  @JsonProperty("unstable_pct")
+  private Double unstablePct;
 }

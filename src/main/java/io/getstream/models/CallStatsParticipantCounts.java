@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
@@ -63,8 +64,16 @@ public class CallStatsParticipantCounts {
   private String cqGrade;
 
   @Nullable
+  @JsonProperty("cq_network_score")
+  private Integer cqNetworkScore;
+
+  @Nullable
   @JsonProperty("cq_score")
   private Integer cqScore;
+
+  @Nullable
+  @JsonProperty("cq_stable_pct")
+  private Integer cqStablePct;
 
   @Nullable
   @JsonProperty("max_freezes_duration_ms")
@@ -77,4 +86,8 @@ public class CallStatsParticipantCounts {
   @Nullable
   @JsonProperty("total_participant_duration")
   private Integer totalParticipantDuration;
+
+  @Nullable
+  @JsonProperty("cq_affected_by")
+  private List<String> cqAffectedBy;
 }
