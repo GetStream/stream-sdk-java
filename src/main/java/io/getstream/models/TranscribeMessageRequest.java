@@ -14,9 +14,10 @@ package io.getstream.models;
 
 /**
  * Transcribe message Transcribes the voice recordings of a message that have no transcript yet.
- * Transcription runs in the background: the transcript arrives in the attachment&#39;s
- * voice_transcript field with message.updated. A recording that already has a transcript, or is
- * already being transcribed, is not transcribed again Sends events: - message.updated
+ * Transcription runs in the background: the attachment&#39;s voice_transcript field gets status
+ * pending, then the transcript, each arriving with message.updated. A recording that already has a
+ * transcript, or is already being transcribed, is not transcribed again Sends events: -
+ * message.updated
  */
 @lombok.Data
 @lombok.Builder
