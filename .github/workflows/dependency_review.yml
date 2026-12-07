@@ -48,6 +48,7 @@ jobs:
           dependency-graph: generate-and-upload
           # Only what the published library ships: its runtime classpath, without the test classpaths and the
           # build tooling. Alerts for anything else would not be about the SDK.
+          # The action adds one entry whatever this filter says: the Gradle version that runs the build.
           dependency-graph-include-configurations: runtimeClasspath
           # The list is only handed to the next job.
           artifact-retention-days: 1
