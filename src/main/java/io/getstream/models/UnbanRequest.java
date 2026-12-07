@@ -17,7 +17,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.getstream.annotations.Query;
 import org.jetbrains.annotations.Nullable;
 
-/** Unban Unban a user from a channel or globally. */
+/** Unban Unban a user from a feed, channel or globally. */
 @lombok.Data
 @lombok.Builder
 @lombok.NoArgsConstructor
@@ -59,4 +59,8 @@ public class UnbanRequest {
   @Query("channel_type")
   @JsonIgnore
   private String ChannelType;
+
+  @Query("feed_fid")
+  @JsonIgnore
+  private String FeedFid;
 }

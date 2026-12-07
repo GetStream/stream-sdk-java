@@ -23,4 +23,7 @@ public class TranscribeMessageResponse {
 
   @JsonProperty("duration")
   private String duration;
+
+  @JsonProperty("message")
+  private MessageResponse message;
 }

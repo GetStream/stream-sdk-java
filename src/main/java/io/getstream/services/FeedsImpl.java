@@ -1196,6 +1196,30 @@ public class FeedsImpl {
   }
 
   @NotNull
+  public StreamRequest<QueryFeedBansResponse> queryFeedBans(
+      @NotNull String feedGroupID, @NotNull String feedID, QueryFeedBansRequest request)
+      throws StreamException {
+    var pathParams =
+        Map.of(
+            "feed_group_id", feedGroupID,
+            "feed_id", feedID);
+
+    return new StreamRequest<QueryFeedBansResponse>(
+        client,
+        "POST",
+        "/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/bans/query",
+        request,
+        pathParams,
+        new TypeReference<QueryFeedBansResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<QueryFeedBansResponse> queryFeedBans(
+      @NotNull String feedGroupID, @NotNull String feedID) throws StreamException {
+    return queryFeedBans(feedGroupID, feedID, new QueryFeedBansRequest());
+  }
+
+  @NotNull
   public StreamRequest<ChangeFeedVisibilityResponse> changeFeedVisibility(
       @NotNull String feedGroupID, @NotNull String feedID, ChangeFeedVisibilityRequest request)
       throws StreamException {

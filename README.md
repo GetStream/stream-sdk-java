@@ -49,6 +49,31 @@ Maven (`pom.xml`):
 </dependency>
 ```
 
+## Current version
+
+**v11** is the current major version of `io.getstream:stream-sdk-java`. The latest release is on the [releases page](https://github.com/GetStream/stream-sdk-java/releases). Docs: [Chat](https://getstream.io/chat/docs/java/), [Video](https://getstream.io/video/docs/api/), [Feeds](https://getstream.io/activity-feeds/docs/java/) and [Moderation](https://getstream.io/moderation/docs/java/).
+
+## Build with AI coding agents
+
+Stream's [agent skills](https://getstream.io/agent-skills/docs/installation/) give AI coding agents such as Claude Code, Cursor and Codex current knowledge of Stream's SDKs and docs. Install the Stream CLI and the skills:
+
+```bash
+curl -fsSL https://getstream.io/cli.sh | bash
+getstream init
+```
+
+Then ask the `/stream` skill, for example:
+
+```
+/stream how do I create a user token with the Java SDK?
+```
+
+To let your agent look up Stream API endpoints and query your Stream apps, add [Stream's MCP server](https://getstream.io/cli/docs/mcp/). In Claude Code:
+
+```bash
+claude mcp add --transport http stream https://mcp.getstream.io/mcp
+```
+
 ## Upgrading from v10?
 
 See [v10 → v11](MIGRATION_v10_to_v11.md). HTTP JSON is unchanged. Capability lists, campaign responses, and a few types changed.
@@ -57,7 +82,9 @@ See [v10 → v11](MIGRATION_v10_to_v11.md). HTTP JSON is unchanged. Capability l
 
 If you are currently using [`stream-chat-java`](https://github.com/GetStream/stream-chat-java), we have a detailed migration guide with side-by-side code examples for common Chat use cases. See the [Migration Guide](docs/migration-from-stream-chat-java/README.md).
 
-## ✨ Getting started
+✨ With an AI coding agent, the `/stream-backend` skill ports your integration call by call: it inventories every legacy call site, keeps behavior identical where it can, and lists by file and line the calls that change or need your decision, for you to review before you ship. It comes with the [agent skills](#build-with-ai-coding-agents). See [stream-backend](https://github.com/GetStream/agent-skills/tree/main/skills/stream-backend).
+
+## Getting started
 
 ### Configuration
 
