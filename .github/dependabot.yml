@@ -1,0 +1,36 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 4
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+      include: scope
+
+  # Gradle dependencies get security updates only. The one routine update is the Gradle wrapper, because
+  # a security update cannot bump it: its alerts are filed against the Gradle version, not against a build file.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 4
+    allow:
+      - dependency-name: gradle-wrapper
+    ignore:
+      # A new major Gradle version is an upgrade to plan, so only minor and patch releases are proposed.
+      - dependency-name: gradle-wrapper
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      # A bump changes the version in the published POM, which customers get only with a release,
+      # so it has to cut a patch release: chore would not. A Gradle wrapper update changes nothing
+      # for customers: retitle its PR to chore before merging, or it cuts a release too.
+      prefix: fix
+      include: scope
