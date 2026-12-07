@@ -14,12 +14,20 @@ updates:
       prefix: chore
       include: scope
 
-  # Version updates are off for Gradle dependencies: only security updates are proposed.
+  # Gradle dependencies get security updates only. The one routine update is the Gradle wrapper, because
+  # a security update cannot bump it: its alerts are filed against the Gradle version, not against a build file.
   - package-ecosystem: gradle
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 4
+    allow:
+      - dependency-name: gradle-wrapper
+    ignore:
+      # A new major Gradle version is an upgrade to plan, so only minor and patch releases are proposed.
+      - dependency-name: gradle-wrapper
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore
       include: scope
