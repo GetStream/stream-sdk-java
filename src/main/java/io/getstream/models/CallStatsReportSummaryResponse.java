@@ -46,6 +46,10 @@ public class CallStatsReportSummaryResponse {
   private Integer minUserRating;
 
   @Nullable
+  @JsonProperty("quality_grade")
+  private String qualityGrade;
+
+  @Nullable
   @JsonProperty("quality_score")
   private Integer qualityScore;
 }
