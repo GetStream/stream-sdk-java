@@ -36,6 +36,10 @@ public class BroadcastDigest {
   @JsonProperty("joins")
   private Joins joins;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("poor_tail")
   private PoorTail poorTail;
 
@@ -54,4 +58,8 @@ public class BroadcastDigest {
   @Nullable
   @JsonProperty("received_resolution")
   private ReceivedResolution receivedResolution;
+
+  @Nullable
+  @JsonProperty("unstable_tail")
+  private UnstableTail unstableTail;
 }

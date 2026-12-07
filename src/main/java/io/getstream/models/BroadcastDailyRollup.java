@@ -34,6 +34,10 @@ public class BroadcastDailyRollup {
   @JsonProperty("hours_watched")
   private Double hoursWatched;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("incident_windows")
   private Integer incidentWindows;
 
@@ -55,6 +59,10 @@ public class BroadcastDailyRollup {
   @JsonProperty("top_broadcasts")
   private List<TopBroadcast> topBroadcasts;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("poor_viewers_by_cause")
   private PoorByCause poorViewersByCause;
 
@@ -63,6 +71,18 @@ public class BroadcastDailyRollup {
   private Integer broadcastsWithScreenshare;
 
   @Nullable
+  @JsonProperty("delivery_incident_windows")
+  private Integer deliveryIncidentWindows;
+
+  @Nullable
+  @JsonProperty("source_incident_windows")
+  private Integer sourceIncidentWindows;
+
+  @Nullable
   @JsonProperty("received_resolution")
   private RollupReceivedResolution receivedResolution;
+
+  @Nullable
+  @JsonProperty("unstable_viewers_by_cause")
+  private UnstableByCause unstableViewersByCause;
 }

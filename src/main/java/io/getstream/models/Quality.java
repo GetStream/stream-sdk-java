@@ -25,6 +25,10 @@ public class Quality {
   @JsonProperty("viewer_interruption_note")
   private String viewerInterruptionNote;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("interruption_incidents")
   private List<Incident> interruptionIncidents;
 
@@ -34,9 +38,17 @@ public class Quality {
   @JsonProperty("connection_avg_latency_ms")
   private Percentiles connectionAvgLatencyMs;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("score_bands_by_connection_pct")
   private ScoreBands scoreBandsByConnectionPct;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @JsonProperty("score_bands_by_watch_time_pct")
   private ScoreBands scoreBandsByWatchTimePct;
 
@@ -51,4 +63,20 @@ public class Quality {
   @Nullable
   @JsonProperty("viewer_interruption_rate_pct")
   private Double viewerInterruptionRatePct;
+
+  @Nullable
+  @JsonProperty("delivery_incidents")
+  private List<Incident> deliveryIncidents;
+
+  @Nullable
+  @JsonProperty("source_incidents")
+  private List<Incident> sourceIncidents;
+
+  @Nullable
+  @JsonProperty("grade_shares_by_connection_pct")
+  private GradeShares gradeSharesByConnectionPct;
+
+  @Nullable
+  @JsonProperty("grade_shares_by_watch_time_pct")
+  private GradeShares gradeSharesByWatchTimePct;
 }
