@@ -16,6 +16,7 @@ public class VideoIntegrationTest extends BasicTest {
 
   private static String callTypeName;
   private static final List<String> createdCallIds = new ArrayList<>();
+  private static final List<String> createdUserIds = new ArrayList<>();
 
   @BeforeAll
   static void setupCallType() throws Exception {
@@ -61,6 +62,7 @@ public class VideoIntegrationTest extends BasicTest {
       } catch (Exception ignored) {
       }
     }
+    deleteUsersWithRetry(createdUserIds);
     // Clean up the call type
     if (callTypeName != null) {
       try {
@@ -512,6 +514,7 @@ public class VideoIntegrationTest extends BasicTest {
     // Create two fresh users: alice (blocker) and bob (blocked)
     String aliceId = "vid-alice-blk-" + RandomStringUtils.randomAlphabetic(8).toLowerCase();
     String bobId = "vid-bob-blk-" + RandomStringUtils.randomAlphabetic(8).toLowerCase();
+    createdUserIds.addAll(List.of(aliceId, bobId));
 
     Map<String, UserRequest> usersMap = new HashMap<>();
     usersMap.put(
@@ -698,6 +701,7 @@ public class VideoIntegrationTest extends BasicTest {
     // Create two fresh users for this test (alice and bob)
     String aliceId = "vid-alice-" + RandomStringUtils.randomAlphabetic(8).toLowerCase();
     String bobId = "vid-bob-" + RandomStringUtils.randomAlphabetic(8).toLowerCase();
+    createdUserIds.addAll(List.of(aliceId, bobId));
 
     Map<String, UserRequest> usersMap = new HashMap<>();
     usersMap.put(aliceId, UserRequest.builder().id(aliceId).name("Alice Video " + aliceId).build());
@@ -913,6 +917,7 @@ public class VideoIntegrationTest extends BasicTest {
   void testTeams() throws Exception {
     String callId = "vid-teams-" + RandomStringUtils.randomAlphabetic(8).toLowerCase();
     String userId = "vid-teams-user-" + RandomStringUtils.randomAlphabetic(8).toLowerCase();
+    createdUserIds.add(userId);
 
     // Create user with teams
     Map<String, UserRequest> usersMap = new HashMap<>();
