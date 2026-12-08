@@ -37,6 +37,7 @@ class FeedIntegrationTests {
   // Track created resources for cleanup
   private static List<String> createdActivityIds = new ArrayList<>();
   private static List<String> createdCommentIds = new ArrayList<>();
+  private static List<String> createdUserIds = new ArrayList<>();
   private static String testActivityId = "";
   private static String testCommentId = "";
 
@@ -1741,23 +1742,29 @@ class FeedIntegrationTests {
     String autoApproveFollowerUserId = "visibility-auto-" + RandomStringUtils.randomAlphanumeric(8);
     String rejectFollowerUserId = "visibility-reject-" + RandomStringUtils.randomAlphanumeric(8);
 
+    createdUserIds.addAll(List.of(ownerUserId, autoApproveFollowerUserId, rejectFollowerUserId));
+
     // snippet-start: JavaPendingFollowsActionOnVisibilityChange
     Map<String, UserRequest> users = new HashMap<>();
     users.put(
         ownerUserId,
-        UserRequest.builder().id(ownerUserId).name("Visibility Owner 2").role("user").build());
+        UserRequest.builder()
+            .id(ownerUserId)
+            .name("Visibility Owner " + ownerUserId)
+            .role("user")
+            .build());
     users.put(
         autoApproveFollowerUserId,
         UserRequest.builder()
             .id(autoApproveFollowerUserId)
-            .name("Auto Approve Follower")
+            .name("Auto Approve Follower " + autoApproveFollowerUserId)
             .role("user")
             .build());
     users.put(
         rejectFollowerUserId,
         UserRequest.builder()
             .id(rejectFollowerUserId)
-            .name("Reject Follower")
+            .name("Reject Follower " + rejectFollowerUserId)
             .role("user")
             .build());
     client.updateUsers(UpdateUsersRequest.builder().users(users).build()).execute();
@@ -1979,6 +1986,22 @@ class FeedIntegrationTests {
           System.out.println(
               "Warning: Failed to cleanup comment " + commentId + ": " + e.getMessage());
         }
+      }
+    }
+
+    if (!createdUserIds.isEmpty()) {
+      try {
+        client
+            .deleteUsers(
+                DeleteUsersRequest.builder()
+                    .userIds(createdUserIds)
+                    .user("hard")
+                    .messages("hard")
+                    .conversations("hard")
+                    .build())
+            .execute();
+      } catch (Exception e) {
+        System.out.println("Warning: Failed to cleanup users: " + e.getMessage());
       }
     }
 
