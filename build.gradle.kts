@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.getstream"
-description = "Stream official Java SDK"
+description = "Official Java server-side SDK for Stream Chat, Video, Feeds and Moderation"
 
 java {
     toolchain {
@@ -148,7 +148,7 @@ publishing {
 
             pom {
                 name.set("Stream official Java SDK")
-                description.set("Stream Java SDK")
+                description.set("Official Java server-side SDK for Stream Chat, Video, Activity Feeds and Moderation (content moderation, trust and safety)")
                 url.set("https://github.com/getstream/stream-sdk-java")
 
                 licenses {
