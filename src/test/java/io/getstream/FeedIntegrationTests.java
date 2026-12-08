@@ -50,6 +50,7 @@ class FeedIntegrationTests {
     // snippet-end: Getting_Started
     testUserId = "test-user-" + RandomStringUtils.randomAlphanumeric(8);
     testUserId2 = "test-user-2-" + RandomStringUtils.randomAlphanumeric(8);
+    createdUserIds.addAll(List.of(testUserId, testUserId2));
 
     // Setup environment for each test
     setupEnvironment();
@@ -1629,6 +1630,8 @@ class FeedIntegrationTests {
     String rejectedFollowerUserId =
         "visibility-follower-r-" + RandomStringUtils.randomAlphanumeric(8);
     String uniqueNameSuffix = RandomStringUtils.randomAlphanumeric(8);
+
+    createdUserIds.addAll(List.of(ownerUserId, acceptedFollowerUserId, rejectedFollowerUserId));
 
     // snippet-start: JavaFollowersVisibilityFollowRequests
     Map<String, UserRequest> users = new HashMap<>();
