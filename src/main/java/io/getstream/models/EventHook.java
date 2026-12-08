@@ -140,6 +140,10 @@ public class EventHook {
   private String webhookUrl;
 
   @Nullable
+  @JsonProperty("channel_types")
+  private List<String> channelTypes;
+
+  @Nullable
   @JsonProperty("event_types")
   private List<String> eventTypes;
 
