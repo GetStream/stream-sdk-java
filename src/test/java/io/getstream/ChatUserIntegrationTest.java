@@ -261,7 +261,7 @@ class ChatUserIntegrationTest extends ChatTestBase {
         userId,
         UserRequest.builder()
             .id(userId)
-            .name("Teams Role User")
+            .name("Teams Role User " + userId)
             .role("admin")
             .teams(List.of("blue"))
             .teamsRole(teamsRole)
