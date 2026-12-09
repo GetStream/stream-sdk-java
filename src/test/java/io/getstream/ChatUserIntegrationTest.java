@@ -231,10 +231,12 @@ class ChatUserIntegrationTest extends ChatTestBase {
                       .build())
               .execute();
 
+      createdUserIds.add(guestId);
       assertNotNull(resp.getData(), "CreateGuest response data should not be null");
       assertNotNull(resp.getData().getAccessToken(), "Access token should not be null");
       assertFalse(resp.getData().getAccessToken().isEmpty(), "Access token should not be empty");
       assertNotNull(resp.getData().getUser(), "User should not be null");
+      createdUserIds.add(resp.getData().getUser().getId());
       assertTrue(
           resp.getData().getUser().getId().contains(guestId),
           "User ID should contain the requested guest ID");
@@ -261,7 +263,7 @@ class ChatUserIntegrationTest extends ChatTestBase {
         userId,
         UserRequest.builder()
             .id(userId)
-            .name("Teams Role User")
+            .name("Teams Role User " + userId)
             .role("admin")
             .teams(List.of("blue"))
             .teamsRole(teamsRole)

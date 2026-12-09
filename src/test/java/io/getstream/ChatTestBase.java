@@ -83,34 +83,6 @@ public class ChatTestBase extends BasicTest {
     return resp.getData().getMessage().getId();
   }
 
-  /**
-   * Hard-deletes users with retry on rate-limit errors. Retries up to 10 times with exponential
-   * backoff (3s, 6s, 9s...).
-   */
-  protected void deleteUsersWithRetry(List<String> userIds) {
-    for (int i = 0; i < 10; i++) {
-      try {
-        client
-            .deleteUsers(
-                DeleteUsersRequest.builder()
-                    .userIds(userIds)
-                    .user("hard")
-                    .messages("hard")
-                    .conversations("hard")
-                    .build())
-            .execute();
-        return;
-      } catch (Exception e) {
-        String msg = e.getMessage();
-        if (msg == null || !msg.contains("Too many requests")) return;
-        try {
-          Thread.sleep((long) (i + 1) * 3000L);
-        } catch (InterruptedException ignored) {
-        }
-      }
-    }
-  }
-
   /** Generates a random lowercase alphanumeric string of the given length. */
   protected String randomString(int n) {
     return RandomStringUtils.randomAlphanumeric(n).toLowerCase();

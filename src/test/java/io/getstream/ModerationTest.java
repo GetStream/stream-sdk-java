@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -77,6 +78,23 @@ public class ModerationTest {
         GetOrCreateFeedRequest.builder().userID(testUserId).build();
     GetOrCreateFeedResponse feedResponse = testFeed.getOrCreate(feedRequest).getData();
     testFeedId = feedResponse.getFeed().getFeed();
+  }
+
+  @AfterAll
+  static void tearDown() {
+    try {
+      client
+          .deleteUsers(
+              DeleteUsersRequest.builder()
+                  .userIds(List.of(testUserId, testUserId2, testModeratorId, bannedUserId))
+                  .user("hard")
+                  .messages("hard")
+                  .conversations("hard")
+                  .build())
+          .execute();
+    } catch (Exception e) {
+      System.out.println("Warning: Failed to cleanup users: " + e.getMessage());
+    }
   }
 
   @DisplayName("Can ban user with reason")

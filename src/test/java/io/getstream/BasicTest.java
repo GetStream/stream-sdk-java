@@ -12,6 +12,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
@@ -185,6 +186,39 @@ public class BasicTest {
         client.updateUsers(updateUsersRequest).execute().getData().getUsers().values().stream()
             .toList();
     testUser = testUsers.get(0);
+  }
+
+  @AfterAll
+  static void deleteTestUsers() {
+    deleteUsersWithRetry(testUsers.stream().map(FullUserResponse::getId).toList());
+  }
+
+  /**
+   * Hard-deletes users with retry on rate-limit errors. Retries up to 10 times with exponential
+   * backoff (3s, 6s, 9s...).
+   */
+  protected static void deleteUsersWithRetry(List<String> userIds) {
+    for (int i = 0; i < 10; i++) {
+      try {
+        client
+            .deleteUsers(
+                DeleteUsersRequest.builder()
+                    .userIds(userIds)
+                    .user("hard")
+                    .messages("hard")
+                    .conversations("hard")
+                    .build())
+            .execute();
+        return;
+      } catch (Exception e) {
+        String msg = e.getMessage();
+        if (msg == null || !msg.contains("Too many requests")) return;
+        try {
+          Thread.sleep((long) (i + 1) * 3000L);
+        } catch (InterruptedException ignored) {
+        }
+      }
+    }
   }
 
   static void setProperties() {
