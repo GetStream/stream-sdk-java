@@ -8,6 +8,7 @@ Check out our:
 - ⭐ [Chat API](https://getstream.io/chat/)
 - 📱 [Video API](https://getstream.io/video/)
 - 🔔 [Activity Feeds](https://getstream.io/activity-feeds/)
+- 🛡️ [Moderation API](https://getstream.io/moderation/)
 
 ## Features
 
@@ -153,6 +154,38 @@ call.getOrCreate(
 
 > **Note:** When constructing models, always use the **builder pattern** (e.g. `UserRequest.builder().id("id").build()`).
 > While some generated models expose positional constructors (for example via Lombok's `@AllArgsConstructor`), their parameter order is not part of the public API and may change between releases; using positional constructors is therefore strongly discouraged and may break across SDK updates.
+
+### Moderate content
+
+Stream Moderation is a standalone product: it checks content from any app, such as posts, comments, profiles or reviews, and does not need Stream Chat. Send the content with your own `entity_type` and the key of a [policy](https://getstream.io/moderation/docs/java/configuration/policies/) you created in the dashboard:
+
+```java
+import io.getstream.models.CheckRequest;
+import io.getstream.models.CheckResponse;
+import io.getstream.models.ModerationPayload;
+
+CheckResponse response =
+    client
+        .moderation()
+        .check(
+            CheckRequest.builder()
+                .entityType("forum:post") // your own content type
+                .entityID("post-123")
+                .entityCreatorID("user-42")
+                .configKey("custom:my-policy")
+                .moderationPayload(
+                    ModerationPayload.builder().texts(List.of("I will hurt you, you idiot")).build())
+                .build())
+        .execute()
+        .getData();
+
+// "keep", "flag" (needs review) or "remove"
+if (!"keep".equals(response.getRecommendedAction())) {
+  // hide or hold the post; it is also in the review queue on the dashboard
+}
+```
+
+See the [Moderation getting started guide](https://getstream.io/moderation/docs/java/) and the [Check API docs](https://getstream.io/moderation/docs/java/content-moderation/check/).
 
 ### Logging
 
