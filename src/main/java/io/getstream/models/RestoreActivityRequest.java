@@ -19,8 +19,10 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Restore an activity Restores a soft-deleted, moderation-removed, or shadow-blocked activity by
- * its ID. Deleted activities can be restored by the owner (client-side). Moderation-blocked
- * activities can only be restored server-side.
+ * its ID. Client-side, a soft-deleted activity can be restored only by the user who deleted it (for
+ * a server-side delete, the user_id it was made for); activities deleted before deleters were
+ * recorded can be restored by their author. Moderation-blocked activities can only be restored
+ * server-side.
  */
 @lombok.Data
 @lombok.Builder

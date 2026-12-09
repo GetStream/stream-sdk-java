@@ -17,9 +17,11 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Restore a comment Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its
- * ID. Deleted comments can be restored client-side; that undeletes the comment and its descendants
- * without undoing moderation on replies. Moderation-blocked comments can only be restored
- * server-side, which also clears moderation on descendants.
+ * ID. Client-side, a soft-deleted comment can be restored only by the user who deleted it (for a
+ * server-side delete, the user_id it was made for); comments deleted before deleters were recorded
+ * can be restored by their author. A client-side restore undeletes the comment and the descendants
+ * removed by the same delete, without undoing moderation on replies. Moderation-blocked comments
+ * can only be restored server-side, which also clears moderation on descendants.
  */
 @lombok.Data
 @lombok.Builder

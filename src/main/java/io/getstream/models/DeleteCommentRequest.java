@@ -32,4 +32,8 @@ public class DeleteCommentRequest {
   @Query("delete_notification_activity")
   @JsonIgnore
   private Boolean DeleteNotificationActivity;
+
+  @Query("user_id")
+  @JsonIgnore
+  private String UserID;
 }
