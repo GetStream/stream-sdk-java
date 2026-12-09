@@ -76,6 +76,10 @@ public class CallStatsParticipantCounts {
   private Integer cqStablePct;
 
   @Nullable
+  @JsonProperty("failed_join_attempts")
+  private Integer failedJoinAttempts;
+
+  @Nullable
   @JsonProperty("max_freezes_duration_ms")
   private Integer maxFreezesDurationMs;
 
@@ -86,6 +90,10 @@ public class CallStatsParticipantCounts {
   @Nullable
   @JsonProperty("total_participant_duration")
   private Integer totalParticipantDuration;
+
+  @Nullable
+  @JsonProperty("users_failed_to_join")
+  private Integer usersFailedToJoin;
 
   @Nullable
   @JsonProperty("cq_affected_by")

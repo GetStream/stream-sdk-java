@@ -36,6 +36,10 @@ public class CreateDeviceRequest {
   private String hardwareID;
 
   @Nullable
+  @JsonProperty("id_type")
+  private String idType;
+
+  @Nullable
   @JsonProperty("push_provider_name")
   private String pushProviderName;
 
