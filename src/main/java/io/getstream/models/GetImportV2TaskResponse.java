@@ -14,6 +14,7 @@ package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,6 +48,10 @@ public class GetImportV2TaskResponse {
 
   @JsonProperty("settings")
   private ImportV2TaskSettings settings;
+
+  @Nullable
+  @JsonProperty("validation_errors")
+  private List<ImportV2FileValidationErrors> validationErrors;
 
   @Nullable
   @JsonProperty("result")
