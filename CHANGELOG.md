@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [11.5.0](https://github.com/GetStream/stream-sdk-java/compare/11.4.0...11.5.0) (2026-12-10)
+
+
+### Features
+
+* add channelsMatchMemberNames, messagesIncludeMembers to SearchAllRequest ([5ba7ab4](https://github.com/GetStream/stream-sdk-java/commit/5ba7ab4d581768e5aabb3821875157ece6397db4))
+* add channelTypes to EventHook ([5ba7ab4](https://github.com/GetStream/stream-sdk-java/commit/5ba7ab4d581768e5aabb3821875157ece6397db4))
+* add cqAffectedBy, cqNetworkScore to CallStatsParticipantSession ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add cqAffectedBy, cqNetworkScore, cqStablePct to CallStatsParticipantCounts ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add cqGrade to CallStatsParticipantCounts ([d7aa681](https://github.com/GetStream/stream-sdk-java/commit/d7aa681bc188014be87bc580667f90e482f24265))
+* add cqGrade to CallStatsParticipantSession ([d7aa681](https://github.com/GetStream/stream-sdk-java/commit/d7aa681bc188014be87bc580667f90e482f24265))
+* add deliveryIncidents, gradeSharesByConnectionPct, gradeSharesByWatchTimePct, sourceIncidents to Quality ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add deliveryIncidentWindows, sourceIncidentWindows, unstableViewersByCause to BroadcastDailyRollup ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add failedJoinAttempts, usersFailedToJoin to CallStatsParticipantCounts ([07d12f5](https://github.com/GetStream/stream-sdk-java/commit/07d12f546aca6ac49515af487e27f13c139fa7ce))
+* add idType to CreateDeviceRequest ([07d12f5](https://github.com/GetStream/stream-sdk-java/commit/07d12f546aca6ac49515af487e27f13c139fa7ce))
+* add idType to DeviceResponse ([07d12f5](https://github.com/GetStream/stream-sdk-java/commit/07d12f546aca6ac49515af487e27f13c139fa7ce))
+* add message to TranscribeMessageResponse ([50d27df](https://github.com/GetStream/stream-sdk-java/commit/50d27dfbab1fc70294dd9495483a7cd91c255b30))
+* add qualityGrade to CallStatsReportSummaryResponse ([d7aa681](https://github.com/GetStream/stream-sdk-java/commit/d7aa681bc188014be87bc580667f90e482f24265))
+* add receivedResolution to BroadcastDailyRollup ([0fd8553](https://github.com/GetStream/stream-sdk-java/commit/0fd85531110f67733295763e78d475f71c1175b8))
+* add receivedResolution to BroadcastDigest ([0fd8553](https://github.com/GetStream/stream-sdk-java/commit/0fd85531110f67733295763e78d475f71c1175b8))
+* add scheme to QualityScoreReport ([d7aa681](https://github.com/GetStream/stream-sdk-java/commit/d7aa681bc188014be87bc580667f90e482f24265))
+* add unstablePct to BroadcastSegment ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add unstablePct to DeliveryZoneSegment ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add unstablePct to TopBroadcast ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add unstableTail to BroadcastDigest ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+* add userID to deleteActivity ([07d12f5](https://github.com/GetStream/stream-sdk-java/commit/07d12f546aca6ac49515af487e27f13c139fa7ce))
+* add userID to deleteComment ([07d12f5](https://github.com/GetStream/stream-sdk-java/commit/07d12f546aca6ac49515af487e27f13c139fa7ce))
+* add validationErrors to GetImportV2TaskResponse ([7f44b7d](https://github.com/GetStream/stream-sdk-java/commit/7f44b7dd0846218be4c8cc22cffacebd6d2d5fac))
+* add validationErrors to ImportV2TaskItem ([7f44b7d](https://github.com/GetStream/stream-sdk-java/commit/7f44b7dd0846218be4c8cc22cffacebd6d2d5fac))
+* add video to EncodingProfile ([54a7c55](https://github.com/GetStream/stream-sdk-java/commit/54a7c55962b48a7f8ec21cac61478d3adf4d9f01))
+
 ## [11.4.0](https://github.com/GetStream/stream-sdk-java/compare/11.3.0...11.4.0) (2026-12-04)
 
 
