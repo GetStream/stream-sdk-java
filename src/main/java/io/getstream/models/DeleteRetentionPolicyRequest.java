@@ -17,8 +17,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Delete retention policy Removes a retention policy for the app. For the
- * &#39;inactive-channels-by-type&#39; policy, &#39;channel_type&#39; selects the rule to remove.
- * Server-side only.
+ * &#39;inactive-channels-by-type&#39; and &#39;old-messages-by-type&#39; policies,
+ * &#39;channel_type&#39; selects the rule to remove. Server-side only.
  */
 @lombok.Data
 @lombok.Builder

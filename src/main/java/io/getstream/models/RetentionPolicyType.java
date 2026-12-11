@@ -19,4 +19,5 @@ public final class RetentionPolicyType {
   public static final String INACTIVE_CHANNELS = "inactive-channels";
   public static final String INACTIVE_CHANNELS_BY_TYPE = "inactive-channels-by-type";
   public static final String OLD_MESSAGES = "old-messages";
+  public static final String OLD_MESSAGES_BY_TYPE = "old-messages-by-type";
 }

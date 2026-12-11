@@ -271,6 +271,7 @@ public class WebhookTest {
     "reminder.created, ReminderCreatedEvent",
     "reminder.deleted, ReminderDeletedEvent",
     "reminder.updated, ReminderUpdatedEvent",
+    "retention.channels.deleted, RetentionChannelsDeletedEvent",
     "review_queue_item.new, ReviewQueueItemNewEvent",
     "review_queue_item.updated, ReviewQueueItemUpdatedEvent",
     "scheduled_message.failed, ScheduledMessageFailedEvent",
