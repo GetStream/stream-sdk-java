@@ -64,7 +64,7 @@ jobs:
           private-key: ${{ secrets.SDK_BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
           token: ${{ steps.app.outputs.token || github.token }}
           config-file: release-please-config.json
@@ -205,7 +205,7 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
         with:
           config-file: release-please-config.json
@@ -286,7 +286,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       # An env var rather than -P, so a value with a space cannot split into a second argument.
       - name: Select publish targets
@@ -350,7 +350,7 @@ jobs:
           path: build/staged-repo
 
       - name: Publish to the Stream repository
-        uses: GetStream/stream-build-conventions-android/.github/actions/publish-to-stream-repo@d275481d345e4b3b1252006dbb6cf029c9e32767 # v1.0.1
+        uses: GetStream/stream-build-conventions-android/.github/actions/publish-to-stream-repo@17630ae6816ca01d4171872db00ae2b7bba2f35e # v1.6.0
         with:
           staged-directory: build/staged-repo
           channel: releases
