@@ -32,4 +32,8 @@ public class GetRetentionPolicyResponse {
   @Nullable
   @JsonProperty("channel_type_rules")
   private List<ChannelTypeRuleResponse> channelTypeRules;
+
+  @Nullable
+  @JsonProperty("old_messages_channel_type_rules")
+  private List<ChannelTypeRuleResponse> oldMessagesChannelTypeRules;
 }

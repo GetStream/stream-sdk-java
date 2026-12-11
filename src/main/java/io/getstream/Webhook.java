@@ -170,6 +170,7 @@ import io.getstream.models.ReminderCreatedEvent;
 import io.getstream.models.ReminderDeletedEvent;
 import io.getstream.models.ReminderNotificationEvent;
 import io.getstream.models.ReminderUpdatedEvent;
+import io.getstream.models.RetentionChannelsDeletedEvent;
 import io.getstream.models.ReviewQueueItemNewEvent;
 import io.getstream.models.ReviewQueueItemUpdatedEvent;
 import io.getstream.models.ScheduledActivityFailedEvent;
@@ -412,6 +413,7 @@ public class Webhook {
     public static final String REMINDER_CREATED = "reminder.created";
     public static final String REMINDER_DELETED = "reminder.deleted";
     public static final String REMINDER_UPDATED = "reminder.updated";
+    public static final String RETENTION_CHANNELS_DELETED = "retention.channels.deleted";
     public static final String REVIEW_QUEUE_ITEM_NEW = "review_queue_item.new";
     public static final String REVIEW_QUEUE_ITEM_UPDATED = "review_queue_item.updated";
     public static final String SCHEDULED_MESSAGE_FAILED = "scheduled_message.failed";
@@ -872,6 +874,8 @@ public class Webhook {
         return ReminderDeletedEvent.class;
       case "reminder.updated":
         return ReminderUpdatedEvent.class;
+      case "retention.channels.deleted":
+        return RetentionChannelsDeletedEvent.class;
       case "review_queue_item.new":
         return ReviewQueueItemNewEvent.class;
       case "review_queue_item.updated":

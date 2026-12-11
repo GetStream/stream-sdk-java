@@ -375,6 +375,24 @@ public class CommonImpl {
   }
 
   @NotNull
+  public StreamRequest<CreateGuestResponse> refreshGuest(RefreshGuestRequest request)
+      throws StreamException {
+
+    return new StreamRequest<CreateGuestResponse>(
+        client,
+        "POST",
+        "/api/v2/guest/refresh",
+        request,
+        null,
+        new TypeReference<CreateGuestResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<CreateGuestResponse> refreshGuest() throws StreamException {
+    return refreshGuest(new RefreshGuestRequest());
+  }
+
+  @NotNull
   public StreamRequest<GetHookEventsResponse> getHookEvents(GetHookEventsRequest request)
       throws StreamException {
 

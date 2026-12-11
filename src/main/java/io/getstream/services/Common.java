@@ -151,6 +151,13 @@ public interface Common {
       throws StreamException;
 
   @NotNull
+  public StreamRequest<CreateGuestResponse> refreshGuest(RefreshGuestRequest request)
+      throws StreamException;
+
+  @NotNull
+  public StreamRequest<CreateGuestResponse> refreshGuest() throws StreamException;
+
+  @NotNull
   public StreamRequest<GetHookEventsResponse> getHookEvents(GetHookEventsRequest request)
       throws StreamException;
 
