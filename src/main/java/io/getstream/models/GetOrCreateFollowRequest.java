@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Date;
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
@@ -31,6 +32,10 @@ public class GetOrCreateFollowRequest {
 
   @JsonProperty("target")
   private String target;
+
+  @Nullable
+  @JsonProperty("activity_copy_after")
+  private Date activityCopyAfter;
 
   @Nullable
   @JsonProperty("activity_copy_limit")
