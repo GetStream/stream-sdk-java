@@ -21,10 +21,10 @@ import org.jetbrains.annotations.Nullable;
  * Search messages, users, and channels Runs one free-text query across messages, users and channels
  * and returns one envelope with a section per requested entity. The server picks the match
  * operator, sort and scope for every section: messages are matched as full text in the channels the
- * caller can read, users by name or username prefix, and channels by name prefix (and member name
- * prefix with `channels_match_member_names`) among the channels the caller is a member of. Each
- * section carries its own opaque `next` cursor when more results exist; a section that fails is
- * reported in its `error` field while the other sections return normally.
+ * caller can read, users by name prefix, and channels by name prefix (and member name prefix with
+ * `channels_match_member_names`) among the channels the caller is a member of. Each section carries
+ * its own opaque `next` cursor when more results exist; a section that fails is reported in its
+ * `error` field while the other sections return normally.
  */
 @lombok.Data
 @lombok.Builder
