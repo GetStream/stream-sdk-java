@@ -33,4 +33,8 @@ public class DeleteMessageRequest {
   @Query("delete_for_me")
   @JsonIgnore
   private Boolean DeleteForMe;
+
+  @Query("unless_read")
+  @JsonIgnore
+  private Boolean UnlessRead;
 }
