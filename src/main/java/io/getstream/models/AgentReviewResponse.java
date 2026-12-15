@@ -46,8 +46,24 @@ public class AgentReviewResponse {
   private String flagAssessment;
 
   @Nullable
+  @JsonProperty("full_context")
+  private Boolean fullContext;
+
+  @Nullable
   @JsonProperty("model_route")
   private String modelRoute;
+
+  @Nullable
+  @JsonProperty("moderator_agreement")
+  private String moderatorAgreement;
+
+  @Nullable
+  @JsonProperty("moderator_verdict_agreement")
+  private String moderatorVerdictAgreement;
+
+  @Nullable
+  @JsonProperty("outcome")
+  private String outcome;
 
   @Nullable
   @JsonProperty("reason")
@@ -66,8 +82,16 @@ public class AgentReviewResponse {
   private String summary;
 
   @Nullable
+  @JsonProperty("verdict")
+  private String verdict;
+
+  @Nullable
   @JsonProperty("judgments")
   private List<AgentReviewJudgmentResponse> judgments;
+
+  @Nullable
+  @JsonProperty("skip_details")
+  private NoraSkipDetailsResponse skipDetails;
 
   @Nullable
   @JsonProperty("usage")
