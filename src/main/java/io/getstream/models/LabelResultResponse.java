@@ -76,4 +76,8 @@ public class LabelResultResponse {
   @Nullable
   @JsonProperty("user_id")
   private String userID;
+
+  @Nullable
+  @JsonProperty("agent_review")
+  private LabelResultAgentReviewResponse agentReview;
 }

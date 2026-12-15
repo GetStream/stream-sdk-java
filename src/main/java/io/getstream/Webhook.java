@@ -151,6 +151,7 @@ import io.getstream.models.ModerationImageAnalysisCompleteEvent;
 import io.getstream.models.ModerationMarkReviewedEvent;
 import io.getstream.models.ModerationRulesTriggeredEvent;
 import io.getstream.models.ModerationTextAnalysisCompleteEvent;
+import io.getstream.models.NoraInsightEvent;
 import io.getstream.models.NotificationFeedUpdatedEvent;
 import io.getstream.models.NotificationMarkUnreadEvent;
 import io.getstream.models.NotificationThreadMessageNewEvent;
@@ -393,6 +394,7 @@ public class Webhook {
     public static final String MODERATION_IMAGE_ANALYSIS_COMPLETE =
         "moderation.image_analysis.complete";
     public static final String MODERATION_MARK_REVIEWED = "moderation.mark_reviewed";
+    public static final String MODERATION_NORA_INSIGHT = "moderation.nora_insight";
     public static final String MODERATION_TEXT_ANALYSIS_COMPLETE =
         "moderation.text_analysis.complete";
     public static final String MODERATION_CHECK_COMPLETED = "moderation_check.completed";
@@ -836,6 +838,8 @@ public class Webhook {
         return ModerationImageAnalysisCompleteEvent.class;
       case "moderation.mark_reviewed":
         return ModerationMarkReviewedEvent.class;
+      case "moderation.nora_insight":
+        return NoraInsightEvent.class;
       case "moderation.text_analysis.complete":
         return ModerationTextAnalysisCompleteEvent.class;
       case "moderation_check.completed":

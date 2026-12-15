@@ -715,6 +715,77 @@ public class ModerationImpl {
   }
 
   @NotNull
+  public StreamRequest<QueryNoraInsightsResponse> queryNoraInsights(
+      QueryNoraInsightsRequest request) throws StreamException {
+
+    return new StreamRequest<QueryNoraInsightsResponse>(
+        client,
+        "POST",
+        "/api/v2/moderation/nora/insights",
+        request,
+        null,
+        new TypeReference<QueryNoraInsightsResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<QueryNoraInsightsResponse> queryNoraInsights() throws StreamException {
+    return queryNoraInsights(new QueryNoraInsightsRequest());
+  }
+
+  @NotNull
+  public StreamRequest<BulkDismissNoraInsightsResponse> bulkDismissNoraInsights(
+      BulkDismissNoraInsightsRequest request) throws StreamException {
+
+    return new StreamRequest<BulkDismissNoraInsightsResponse>(
+        client,
+        "POST",
+        "/api/v2/moderation/nora/insights/dismiss",
+        request,
+        null,
+        new TypeReference<BulkDismissNoraInsightsResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> markNoraInsightApplied(
+      @NotNull String id, MarkNoraInsightAppliedRequest request) throws StreamException {
+    var pathParams = Map.of("id", id);
+
+    return new StreamRequest<NoraInsightCardResponse>(
+        client,
+        "POST",
+        "/api/v2/moderation/nora/insights/{id}/applied",
+        request,
+        pathParams,
+        new TypeReference<NoraInsightCardResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> markNoraInsightApplied(@NotNull String id)
+      throws StreamException {
+    return markNoraInsightApplied(id, new MarkNoraInsightAppliedRequest());
+  }
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> dismissNoraInsight(
+      @NotNull String id, DismissNoraInsightRequest request) throws StreamException {
+    var pathParams = Map.of("id", id);
+
+    return new StreamRequest<NoraInsightCardResponse>(
+        client,
+        "POST",
+        "/api/v2/moderation/nora/insights/{id}/dismiss",
+        request,
+        pathParams,
+        new TypeReference<NoraInsightCardResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> dismissNoraInsight(@NotNull String id)
+      throws StreamException {
+    return dismissNoraInsight(id, new DismissNoraInsightRequest());
+  }
+
+  @NotNull
   public StreamRequest<PolicyTestRunResponse> getPolicyTestRun(
       @NotNull String id, GetPolicyTestRunRequest request) throws StreamException {
     var pathParams = Map.of("id", id);

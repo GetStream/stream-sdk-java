@@ -252,6 +252,7 @@ public class WebhookTest {
     "moderation.flagged, ModerationFlaggedEvent",
     "moderation.image_analysis.complete, ModerationImageAnalysisCompleteEvent",
     "moderation.mark_reviewed, ModerationMarkReviewedEvent",
+    "moderation.nora_insight, NoraInsightEvent",
     "moderation.text_analysis.complete, ModerationTextAnalysisCompleteEvent",
     "moderation_check.completed, ModerationCheckCompletedEvent",
     "moderation_rule.triggered, ModerationRulesTriggeredEvent",
