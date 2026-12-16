@@ -41,12 +41,24 @@ public class QueryChannelsRequest {
   private Integer messageLimit;
 
   @Nullable
+  @JsonProperty("next")
+  private String next;
+
+  @Nullable
   @JsonProperty("offset")
   private Integer offset;
 
   @Nullable
+  @JsonProperty("pagination")
+  private String pagination;
+
+  @Nullable
   @JsonProperty("predefined_filter")
   private String predefinedFilter;
+
+  @Nullable
+  @JsonProperty("prev")
+  private String prev;
 
   @Nullable
   @JsonProperty("state")
