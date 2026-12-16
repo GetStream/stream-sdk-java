@@ -76,8 +76,24 @@ public class CallStatsParticipantCounts {
   private Integer cqStablePct;
 
   @Nullable
+  @JsonProperty("estimated_listening_quality")
+  private Double estimatedListeningQuality;
+
+  @Nullable
   @JsonProperty("failed_join_attempts")
   private Integer failedJoinAttempts;
+
+  @Nullable
+  @JsonProperty("listening_quality_below_fair_pct")
+  private Integer listeningQualityBelowFairPct;
+
+  @Nullable
+  @JsonProperty("listening_quality_below_fair_users")
+  private Integer listeningQualityBelowFairUsers;
+
+  @Nullable
+  @JsonProperty("listening_quality_users")
+  private Integer listeningQualityUsers;
 
   @Nullable
   @JsonProperty("max_freezes_duration_ms")
