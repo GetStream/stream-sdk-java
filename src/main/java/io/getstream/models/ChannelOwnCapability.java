@@ -29,6 +29,7 @@ public final class ChannelOwnCapability {
   public static final String FREEZE_CHANNEL = "freeze-channel";
   public static final String JOIN_CHANNEL = "join-channel";
   public static final String LEAVE_CHANNEL = "leave-channel";
+  public static final String MARK_READ = "mark-read";
   public static final String MUTE_CHANNEL = "mute-channel";
   public static final String NOTIFY_CHANNEL = "notify-channel";
   public static final String NOTIFY_GROUP = "notify-group";

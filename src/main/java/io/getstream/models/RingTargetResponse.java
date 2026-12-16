@@ -15,6 +15,7 @@ package io.getstream.models;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 /** What one rung user did about one ring, and which devices the ring reached. */
 @lombok.Data
@@ -34,4 +35,8 @@ public class RingTargetResponse {
 
   @JsonProperty("deliveries")
   private List<RingDeliveryResponse> deliveries;
+
+  @Nullable
+  @JsonProperty("joined_at")
+  private Date joinedAt;
 }

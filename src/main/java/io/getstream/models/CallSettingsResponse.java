@@ -67,6 +67,9 @@ public class CallSettingsResponse {
   @JsonProperty("thumbnails")
   private ThumbnailsSettingsResponse thumbnails;
 
+  @JsonProperty("transcoding")
+  private TranscodingSettingsResponse transcoding;
+
   @JsonProperty("transcription")
   private TranscriptionSettingsResponse transcription;
 

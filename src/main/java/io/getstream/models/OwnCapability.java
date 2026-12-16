@@ -49,6 +49,7 @@ public final class OwnCapability {
   public static final String STOP_RAW_RECORD_CALL = "stop-raw-record-call";
   public static final String STOP_RECORD_CALL = "stop-record-call";
   public static final String STOP_TRANSCRIPTION_CALL = "stop-transcription-call";
+  public static final String TRANSCODE_CALL = "transcode-call";
   public static final String UPDATE_CALL = "update-call";
   public static final String UPDATE_CALL_MEMBER = "update-call-member";
   public static final String UPDATE_CALL_PERMISSIONS = "update-call-permissions";
