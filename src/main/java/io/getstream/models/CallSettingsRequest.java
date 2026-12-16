@@ -86,6 +86,10 @@ public class CallSettingsRequest {
   private ThumbnailsSettingsRequest thumbnails;
 
   @Nullable
+  @JsonProperty("transcoding")
+  private TranscodingSettingsRequest transcoding;
+
+  @Nullable
   @JsonProperty("transcription")
   private TranscriptionSettingsRequest transcription;
 
