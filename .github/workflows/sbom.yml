@@ -47,6 +47,8 @@ jobs:
           name: sbom
           path: stream-sdk-java-${{ inputs.tag }}.cdx.json
           retention-days: 1
+          # A re-run of all jobs uploads again into the same run.
+          overwrite: true
           if-no-files-found: error
 
   attach:
