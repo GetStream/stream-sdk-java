@@ -78,6 +78,10 @@ public class ModerationFlagResponse {
   private ModerationPayloadResponse moderationPayload;
 
   @Nullable
+  @JsonProperty("review_context")
+  private ModerationReviewContextResponse reviewContext;
+
+  @Nullable
   @JsonProperty("review_queue_item")
   private ReviewQueueItemResponse reviewQueueItem;
 

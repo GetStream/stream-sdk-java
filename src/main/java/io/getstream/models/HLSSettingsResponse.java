@@ -28,6 +28,9 @@ public class HLSSettingsResponse {
   @JsonProperty("enabled")
   private Boolean enabled;
 
+  @JsonProperty("follow_recording")
+  private Boolean followRecording;
+
   @JsonProperty("quality_tracks")
   private List<String> qualityTracks;
 

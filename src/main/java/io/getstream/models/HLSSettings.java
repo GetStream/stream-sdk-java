@@ -32,6 +32,10 @@ public class HLSSettings {
   private List<String> qualityTracks;
 
   @Nullable
+  @JsonProperty("follow_recording")
+  private Boolean followRecording;
+
+  @Nullable
   @JsonProperty("layout")
   private LayoutSettings layout;
 }

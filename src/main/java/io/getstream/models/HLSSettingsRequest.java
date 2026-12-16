@@ -34,6 +34,10 @@ public class HLSSettingsRequest {
   private Boolean enabled;
 
   @Nullable
+  @JsonProperty("follow_recording")
+  private Boolean followRecording;
+
+  @Nullable
   @JsonProperty("layout")
   private LayoutSettingsRequest layout;
 }

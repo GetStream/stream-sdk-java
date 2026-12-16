@@ -268,6 +268,33 @@ public interface Moderation {
   public StreamRequest<MuteResponse> mute(MuteRequest request) throws StreamException;
 
   @NotNull
+  public StreamRequest<QueryNoraInsightsResponse> queryNoraInsights(
+      QueryNoraInsightsRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<QueryNoraInsightsResponse> queryNoraInsights() throws StreamException;
+
+  @NotNull
+  public StreamRequest<BulkDismissNoraInsightsResponse> bulkDismissNoraInsights(
+      BulkDismissNoraInsightsRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> markNoraInsightApplied(
+      @NotNull String id, MarkNoraInsightAppliedRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> markNoraInsightApplied(@NotNull String id)
+      throws StreamException;
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> dismissNoraInsight(
+      @NotNull String id, DismissNoraInsightRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<NoraInsightCardResponse> dismissNoraInsight(@NotNull String id)
+      throws StreamException;
+
+  @NotNull
   public StreamRequest<PolicyTestRunResponse> getPolicyTestRun(
       @NotNull String id, GetPolicyTestRunRequest request) throws StreamException;
 

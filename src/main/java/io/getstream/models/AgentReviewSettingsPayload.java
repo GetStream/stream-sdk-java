@@ -30,6 +30,10 @@ public class AgentReviewSettingsPayload {
   @JsonProperty("agent_config_id")
   private String agentConfigID;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @Nullable
   @JsonProperty("auto_act_min_confidence")
   private Double autoActMinConfidence;
@@ -43,13 +47,25 @@ public class AgentReviewSettingsPayload {
   private Integer contextMessages;
 
   @Nullable
+  @JsonProperty("daily_limit")
+  private Integer dailyLimit;
+
+  @Nullable
   @JsonProperty("enabled")
   private Boolean enabled;
+
+  @Nullable
+  @JsonProperty("insights_available")
+  private Boolean insightsAvailable;
 
   @Nullable
   @JsonProperty("max_concurrency")
   private Integer maxConcurrency;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @Nullable
   @JsonProperty("mode")
   private String mode;
@@ -58,15 +74,35 @@ public class AgentReviewSettingsPayload {
   @JsonProperty("review_images")
   private Boolean reviewImages;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @Nullable
   @JsonProperty("sample_rate")
   private Double sampleRate;
 
+  /**
+   * @deprecated
+   */
+  @Deprecated
   @Nullable
   @JsonProperty("scope")
   private String scope;
 
   @Nullable
+  @JsonProperty("policies")
+  private List<String> policies;
+
+  @Nullable
   @JsonProperty("rule_ids")
   private List<String> ruleIds;
+
+  @Nullable
+  @JsonProperty("tasks")
+  private List<AgentReviewTaskPayload> tasks;
+
+  @Nullable
+  @JsonProperty("config")
+  private NoraGuidancePayload config;
 }
