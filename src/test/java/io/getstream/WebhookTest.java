@@ -179,6 +179,8 @@ public class WebhookTest {
     "export.channels.success, AsyncExportChannelsEvent",
     "export.label_results.error, AsyncExportErrorEvent",
     "export.label_results.success, AsyncExportLabelResultsEvent",
+    "export.messages.error, AsyncExportErrorEvent",
+    "export.messages.success, AsyncExportMessagesSuccessEvent",
     "export.moderation_logs.error, AsyncExportErrorEvent",
     "export.moderation_logs.success, AsyncExportModerationLogsEvent",
     "export.review_queue.error, AsyncExportErrorEvent",

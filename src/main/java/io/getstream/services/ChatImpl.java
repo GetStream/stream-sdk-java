@@ -1051,6 +1051,19 @@ public class ChatImpl {
   }
 
   @NotNull
+  public StreamRequest<ExportMessagesResponse> exportMessages(ExportMessagesRequest request)
+      throws StreamException {
+
+    return new StreamRequest<ExportMessagesResponse>(
+        client,
+        "POST",
+        "/api/v2/chat/export/messages",
+        request,
+        null,
+        new TypeReference<ExportMessagesResponse>() {});
+  }
+
+  @NotNull
   public StreamRequest<ExportChannelsResponse> exportChannels(ExportChannelsRequest request)
       throws StreamException {
 

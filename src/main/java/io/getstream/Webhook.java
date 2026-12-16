@@ -27,6 +27,7 @@ import io.getstream.models.AsyncExportChannelsEvent;
 import io.getstream.models.AsyncExportErrorEvent;
 import io.getstream.models.AsyncExportFeedsSuccessEvent;
 import io.getstream.models.AsyncExportLabelResultsEvent;
+import io.getstream.models.AsyncExportMessagesSuccessEvent;
 import io.getstream.models.AsyncExportModerationLogsEvent;
 import io.getstream.models.AsyncExportReviewQueueEvent;
 import io.getstream.models.AsyncExportUsersEvent;
@@ -318,6 +319,8 @@ public class Webhook {
     public static final String EXPORT_CHANNELS_SUCCESS = "export.channels.success";
     public static final String EXPORT_LABEL_RESULTS_ERROR = "export.label_results.error";
     public static final String EXPORT_LABEL_RESULTS_SUCCESS = "export.label_results.success";
+    public static final String EXPORT_MESSAGES_ERROR = "export.messages.error";
+    public static final String EXPORT_MESSAGES_SUCCESS = "export.messages.success";
     public static final String EXPORT_MODERATION_LOGS_ERROR = "export.moderation_logs.error";
     public static final String EXPORT_MODERATION_LOGS_SUCCESS = "export.moderation_logs.success";
     public static final String EXPORT_REVIEW_QUEUE_ERROR = "export.review_queue.error";
@@ -692,6 +695,10 @@ public class Webhook {
         return AsyncExportErrorEvent.class;
       case "export.label_results.success":
         return AsyncExportLabelResultsEvent.class;
+      case "export.messages.error":
+        return AsyncExportErrorEvent.class;
+      case "export.messages.success":
+        return AsyncExportMessagesSuccessEvent.class;
       case "export.moderation_logs.error":
         return AsyncExportErrorEvent.class;
       case "export.moderation_logs.success":
