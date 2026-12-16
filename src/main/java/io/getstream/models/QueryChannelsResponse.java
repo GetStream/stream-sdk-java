@@ -29,6 +29,14 @@ public class QueryChannelsResponse {
   private List<ChannelStateResponseFields> channels;
 
   @Nullable
+  @JsonProperty("next")
+  private String next;
+
+  @Nullable
+  @JsonProperty("prev")
+  private String prev;
+
+  @Nullable
   @JsonProperty("predefined_filter")
   private ParsedPredefinedFilterResponse predefinedFilter;
 }
