@@ -94,6 +94,10 @@ public class MessageRequest {
   private List<Attachment> attachments;
 
   @Nullable
+  @JsonProperty("collection_refs")
+  private List<String> collectionRefs;
+
+  @Nullable
   @JsonProperty("mentioned_group_ids")
   private List<String> mentionedGroupIds;
 

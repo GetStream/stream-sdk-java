@@ -70,6 +70,10 @@ public class DraftPayloadResponse {
   private List<Attachment> attachments;
 
   @Nullable
+  @JsonProperty("collection_refs")
+  private List<String> collectionRefs;
+
+  @Nullable
   @JsonProperty("mentioned_users")
   private List<UserResponse> mentionedUsers;
 }
