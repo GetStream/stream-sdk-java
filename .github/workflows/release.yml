@@ -428,3 +428,16 @@ jobs:
 
           cat card.md notes.md > body.md
           gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file body.md
+
+  # The SBOM runs once the artifact is published. Nothing needs it, so a failure turns the
+  # run red without holding up the release; rerun it by hand with sbom.yml, which does not
+  # publish again.
+  sbom:
+    name: 📋 SBOM
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/sbom.yml
+    with:
+      tag: ${{ needs.publish.outputs.tag }}
