@@ -69,6 +69,14 @@ public class CallStatsParticipantSession {
   private Date endedAt;
 
   @Nullable
+  @JsonProperty("estimated_listening_quality")
+  private Double estimatedListeningQuality;
+
+  @Nullable
+  @JsonProperty("estimated_mouth_to_ear_ms")
+  private Integer estimatedMouthToEarMs;
+
+  @Nullable
   @JsonProperty("freezes_duration_ms")
   private Integer freezesDurationMs;
 
@@ -83,6 +91,10 @@ public class CallStatsParticipantSession {
   @Nullable
   @JsonProperty("latency_ms")
   private Integer latencyMs;
+
+  @Nullable
+  @JsonProperty("listening_no_audio_seconds")
+  private Integer listeningNoAudioSeconds;
 
   @Nullable
   @JsonProperty("os")
@@ -115,6 +127,10 @@ public class CallStatsParticipantSession {
   @Nullable
   @JsonProperty("cq_affected_by")
   private List<String> cqAffectedBy;
+
+  @Nullable
+  @JsonProperty("listening_streams")
+  private List<CallStatsListeningStream> listeningStreams;
 
   @Nullable
   @JsonProperty("location")
