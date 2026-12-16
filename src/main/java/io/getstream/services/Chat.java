@@ -386,6 +386,10 @@ public interface Chat {
   public StreamRequest<QueryDraftsResponse> queryDrafts() throws StreamException;
 
   @NotNull
+  public StreamRequest<ExportMessagesResponse> exportMessages(ExportMessagesRequest request)
+      throws StreamException;
+
+  @NotNull
   public StreamRequest<ExportChannelsResponse> exportChannels(ExportChannelsRequest request)
       throws StreamException;
 
