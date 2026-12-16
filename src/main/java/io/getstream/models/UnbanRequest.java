@@ -63,4 +63,8 @@ public class UnbanRequest {
   @Query("feed_fid")
   @JsonIgnore
   private String FeedFid;
+
+  @Query("reason")
+  @JsonIgnore
+  private String Reason;
 }
