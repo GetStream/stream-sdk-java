@@ -38,6 +38,10 @@ public class NoraEvidenceItem {
   private String channelID;
 
   @Nullable
+  @JsonProperty("content_sha256")
+  private String contentSha256;
+
+  @Nullable
   @JsonProperty("entity_type")
   private String entityType;
 
