@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [11.6.0](https://github.com/GetStream/stream-sdk-java/compare/11.5.0...11.6.0) (2026-12-16)
+
+
+### Features
+
+* add activityCopyAfter to FollowRequest ([d0b4914](https://github.com/GetStream/stream-sdk-java/commit/d0b49141b15f0c251669c562f6b02dd2f80e0de3))
+* add agentReview to LabelResultResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add bulkDismissNoraInsights ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add clean, failed, falsePositive, missedHarm, possibleFalseNegatives, reviewAgreement, skipped, tasks, uncertain, violation to GetAgentReviewStatusResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add collectionRefs to DraftPayloadResponse ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add collectionRefs to MessageRequest ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add collectionRefs to ScheduledMessageContentResponse ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add collectionRefs, collections to ChatMessageResponse ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add collectionRefs, collections to MessageResponse ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add collectionRefs, collections to MessageWithChannelResponse ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add collectionRefs, collections to SearchResultMessage ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add config, dailyLimit, insightsAvailable, policies, tasks to AgentReviewSettingsPayload ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add dismissNoraInsight ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add estimatedListeningQuality, estimatedMouthToEarMs, listeningNoAudioSeconds, listeningStreams to CallStatsParticipantSession ([d1d9ff9](https://github.com/GetStream/stream-sdk-java/commit/d1d9ff96437d139b053770c2f207489cc50cfadd))
+* add estimatedListeningQuality, listeningQualityBelowFairPct, listeningQualityBelowFairUsers, listeningQualityUsers to CallStatsParticipantCounts ([d1d9ff9](https://github.com/GetStream/stream-sdk-java/commit/d1d9ff96437d139b053770c2f207489cc50cfadd))
+* add exportMessages ([5a73913](https://github.com/GetStream/stream-sdk-java/commit/5a739139f1f8aba5daefa9f51656a0e635b6bffa))
+* add followRecording to HLSSettings ([73e4257](https://github.com/GetStream/stream-sdk-java/commit/73e4257d14de23eb38c99fca9a8b636dc9f56d0c))
+* add followRecording to HLSSettingsRequest ([73e4257](https://github.com/GetStream/stream-sdk-java/commit/73e4257d14de23eb38c99fca9a8b636dc9f56d0c))
+* add followRecording to HLSSettingsResponse ([73e4257](https://github.com/GetStream/stream-sdk-java/commit/73e4257d14de23eb38c99fca9a8b636dc9f56d0c))
+* add fullContext, moderatorAgreement, moderatorVerdictAgreement, outcome, skipDetails, skipReason, verdict to AgentReviewSummaryResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add fullContext, moderatorAgreement, moderatorVerdictAgreement, outcome, skipDetails, verdict to AgentReviewResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add hiddenRanges to ChannelRewoundEvent ([b3ce34f](https://github.com/GetStream/stream-sdk-java/commit/b3ce34fd15d33c5b51bb1b19b6d61aeb3fd6fd1e))
+* add markNoraInsightApplied ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add noraVerdict to AgentFeedbackResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add noraVerdict to SubmitAgentFeedbackResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add oldMessagesChannelTypeRules to GetRetentionPolicyResponse ([b3ce34f](https://github.com/GetStream/stream-sdk-java/commit/b3ce34fd15d33c5b51bb1b19b6d61aeb3fd6fd1e))
+* add queryNoraInsights ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add reason to unban ([bb7251b](https://github.com/GetStream/stream-sdk-java/commit/bb7251b52ad72b2881e7d6025be036ad10d7e9c1))
+* add refreshGuest ([b3ce34f](https://github.com/GetStream/stream-sdk-java/commit/b3ce34fd15d33c5b51bb1b19b6d61aeb3fd6fd1e))
+* add reviewContext to ModerationFlagResponse ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add unlessRead to deleteMessage ([73e4257](https://github.com/GetStream/stream-sdk-java/commit/73e4257d14de23eb38c99fca9a8b636dc9f56d0c))
+* add webhook event AsyncExportMessagesSuccessEvent ([5a73913](https://github.com/GetStream/stream-sdk-java/commit/5a739139f1f8aba5daefa9f51656a0e635b6bffa))
+* add webhook event NoraInsightEvent ([e65dc91](https://github.com/GetStream/stream-sdk-java/commit/e65dc9123877346c9c452341b9c679e49b0b69ae))
+* add webhook event RetentionChannelsDeletedEvent ([b3ce34f](https://github.com/GetStream/stream-sdk-java/commit/b3ce34fd15d33c5b51bb1b19b6d61aeb3fd6fd1e))
+
 ## [11.5.0](https://github.com/GetStream/stream-sdk-java/compare/11.4.0...11.5.0) (2026-12-10)
 
 
