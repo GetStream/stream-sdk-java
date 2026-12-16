@@ -138,6 +138,10 @@ public class ChatMessageResponse {
   private Boolean showInChannel;
 
   @Nullable
+  @JsonProperty("collection_refs")
+  private List<String> collectionRefs;
+
+  @Nullable
   @JsonProperty("mentioned_group_ids")
   private List<String> mentionedGroupIds;
 
@@ -156,6 +160,10 @@ public class ChatMessageResponse {
   @Nullable
   @JsonProperty("thread_participants")
   private List<UserResponse> threadParticipants;
+
+  @Nullable
+  @JsonProperty("collections")
+  private Map<String, EnrichedCollectionResponse> collections;
 
   @Nullable
   @JsonProperty("deleted_by")
