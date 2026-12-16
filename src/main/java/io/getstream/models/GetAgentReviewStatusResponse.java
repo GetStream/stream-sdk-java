@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
@@ -24,16 +25,48 @@ public class GetAgentReviewStatusResponse {
   @JsonProperty("applied")
   private Integer applied;
 
+  @JsonProperty("clean")
+  private Integer clean;
+
   @JsonProperty("duration")
   private String duration;
 
   @JsonProperty("escalated")
   private Integer escalated;
 
+  @JsonProperty("failed")
+  private Integer failed;
+
+  @JsonProperty("false_positive")
+  private Integer falsePositive;
+
+  @JsonProperty("missed_harm")
+  private Integer missedHarm;
+
+  @JsonProperty("possible_false_negatives")
+  private Integer possibleFalseNegatives;
+
   @JsonProperty("reviewed")
   private Integer reviewed;
+
+  @JsonProperty("skipped")
+  private Integer skipped;
+
+  @JsonProperty("uncertain")
+  private Integer uncertain;
+
+  @JsonProperty("violation")
+  private Integer violation;
 
   @Nullable
   @JsonProperty("last_error")
   private String lastError;
+
+  @Nullable
+  @JsonProperty("tasks")
+  private List<AgentReviewTaskStatusResponse> tasks;
+
+  @Nullable
+  @JsonProperty("review_agreement")
+  private AgentReviewAgreementResponse reviewAgreement;
 }

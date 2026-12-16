@@ -15,6 +15,7 @@ package io.getstream.models;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 /** The stored moderator correction */
 @lombok.Data
@@ -64,4 +65,8 @@ public class SubmitAgentFeedbackResponse {
 
   @JsonProperty("labels")
   private List<String> labels;
+
+  @Nullable
+  @JsonProperty("nora_verdict")
+  private String noraVerdict;
 }

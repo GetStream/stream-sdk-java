@@ -27,6 +27,7 @@ import io.getstream.models.AsyncExportChannelsEvent;
 import io.getstream.models.AsyncExportErrorEvent;
 import io.getstream.models.AsyncExportFeedsSuccessEvent;
 import io.getstream.models.AsyncExportLabelResultsEvent;
+import io.getstream.models.AsyncExportMessagesSuccessEvent;
 import io.getstream.models.AsyncExportModerationLogsEvent;
 import io.getstream.models.AsyncExportReviewQueueEvent;
 import io.getstream.models.AsyncExportUsersEvent;
@@ -151,6 +152,7 @@ import io.getstream.models.ModerationImageAnalysisCompleteEvent;
 import io.getstream.models.ModerationMarkReviewedEvent;
 import io.getstream.models.ModerationRulesTriggeredEvent;
 import io.getstream.models.ModerationTextAnalysisCompleteEvent;
+import io.getstream.models.NoraInsightEvent;
 import io.getstream.models.NotificationFeedUpdatedEvent;
 import io.getstream.models.NotificationMarkUnreadEvent;
 import io.getstream.models.NotificationThreadMessageNewEvent;
@@ -317,6 +319,8 @@ public class Webhook {
     public static final String EXPORT_CHANNELS_SUCCESS = "export.channels.success";
     public static final String EXPORT_LABEL_RESULTS_ERROR = "export.label_results.error";
     public static final String EXPORT_LABEL_RESULTS_SUCCESS = "export.label_results.success";
+    public static final String EXPORT_MESSAGES_ERROR = "export.messages.error";
+    public static final String EXPORT_MESSAGES_SUCCESS = "export.messages.success";
     public static final String EXPORT_MODERATION_LOGS_ERROR = "export.moderation_logs.error";
     public static final String EXPORT_MODERATION_LOGS_SUCCESS = "export.moderation_logs.success";
     public static final String EXPORT_REVIEW_QUEUE_ERROR = "export.review_queue.error";
@@ -393,6 +397,7 @@ public class Webhook {
     public static final String MODERATION_IMAGE_ANALYSIS_COMPLETE =
         "moderation.image_analysis.complete";
     public static final String MODERATION_MARK_REVIEWED = "moderation.mark_reviewed";
+    public static final String MODERATION_NORA_INSIGHT = "moderation.nora_insight";
     public static final String MODERATION_TEXT_ANALYSIS_COMPLETE =
         "moderation.text_analysis.complete";
     public static final String MODERATION_CHECK_COMPLETED = "moderation_check.completed";
@@ -690,6 +695,10 @@ public class Webhook {
         return AsyncExportErrorEvent.class;
       case "export.label_results.success":
         return AsyncExportLabelResultsEvent.class;
+      case "export.messages.error":
+        return AsyncExportErrorEvent.class;
+      case "export.messages.success":
+        return AsyncExportMessagesSuccessEvent.class;
       case "export.moderation_logs.error":
         return AsyncExportErrorEvent.class;
       case "export.moderation_logs.success":
@@ -836,6 +845,8 @@ public class Webhook {
         return ModerationImageAnalysisCompleteEvent.class;
       case "moderation.mark_reviewed":
         return ModerationMarkReviewedEvent.class;
+      case "moderation.nora_insight":
+        return NoraInsightEvent.class;
       case "moderation.text_analysis.complete":
         return ModerationTextAnalysisCompleteEvent.class;
       case "moderation_check.completed":
