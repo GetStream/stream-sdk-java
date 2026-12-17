@@ -17,7 +17,8 @@ import java.util.List;
 
 /**
  * Upsert multiple collections Insert new collections or update existing ones in a batch operation.
- * Only the custom data field is updatable for existing collections.
+ * A deleted collection is created again from the request. Only the custom data field is updatable
+ * for existing collections.
  */
 @lombok.Data
 @lombok.Builder
