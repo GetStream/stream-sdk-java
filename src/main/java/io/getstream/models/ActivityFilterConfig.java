@@ -24,4 +24,8 @@ public class ActivityFilterConfig {
   @Nullable
   @JsonProperty("exclude_owner_activities")
   private Boolean excludeOwnerActivities;
+
+  @Nullable
+  @JsonProperty("include_viewer_hidden")
+  private Boolean includeViewerHidden;
 }
