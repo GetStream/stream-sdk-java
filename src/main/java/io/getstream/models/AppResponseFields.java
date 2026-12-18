@@ -158,6 +158,9 @@ public class AppResponseFields {
   @JsonProperty("user_response_time_enabled")
   private Boolean userResponseTimeEnabled;
 
+  @JsonProperty("video_daily_digest_enabled")
+  private Boolean videoDailyDigestEnabled;
+
   @JsonProperty("webhook_url")
   private String webhookUrl;
 
@@ -233,6 +236,10 @@ public class AppResponseFields {
   @Nullable
   @JsonProperty("image_moderation_labels")
   private List<String> imageModerationLabels;
+
+  @Nullable
+  @JsonProperty("video_daily_digest_call_types")
+  private List<String> videoDailyDigestCallTypes;
 
   @Nullable
   @JsonProperty("activity_metrics_config")

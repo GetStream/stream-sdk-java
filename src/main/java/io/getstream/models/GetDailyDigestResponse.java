@@ -57,6 +57,10 @@ public class GetDailyDigestResponse {
   private List<DailyDigestCallSessionSummary> callSessions;
 
   @Nullable
+  @JsonProperty("call_types")
+  private List<String> callTypes;
+
+  @Nullable
   @JsonProperty("digest_kinds")
   private List<String> digestKinds;
 

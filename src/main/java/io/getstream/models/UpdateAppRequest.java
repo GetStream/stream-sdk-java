@@ -190,6 +190,10 @@ public class UpdateAppRequest {
   private Boolean userResponseTimeEnabled;
 
   @Nullable
+  @JsonProperty("video_daily_digest_enabled")
+  private Boolean videoDailyDigestEnabled;
+
+  @Nullable
   @JsonProperty("video_primary_use_case")
   private String videoPrimaryUseCase;
 
@@ -216,6 +220,10 @@ public class UpdateAppRequest {
   @Nullable
   @JsonProperty("user_search_disallowed_roles")
   private List<String> userSearchDisallowedRoles;
+
+  @Nullable
+  @JsonProperty("video_daily_digest_call_types")
+  private List<String> videoDailyDigestCallTypes;
 
   @Nullable
   @JsonProperty("webhook_events")
