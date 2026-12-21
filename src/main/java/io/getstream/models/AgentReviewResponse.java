@@ -42,12 +42,20 @@ public class AgentReviewResponse {
   private Double confidence;
 
   @Nullable
+  @JsonProperty("confidence_level")
+  private String confidenceLevel;
+
+  @Nullable
   @JsonProperty("flag_assessment")
   private String flagAssessment;
 
   @Nullable
   @JsonProperty("full_context")
   private Boolean fullContext;
+
+  @Nullable
+  @JsonProperty("investigation")
+  private String investigation;
 
   @Nullable
   @JsonProperty("model_route")
@@ -62,6 +70,10 @@ public class AgentReviewResponse {
   private String moderatorVerdictAgreement;
 
   @Nullable
+  @JsonProperty("original_visibility")
+  private String originalVisibility;
+
+  @Nullable
   @JsonProperty("outcome")
   private String outcome;
 
@@ -72,6 +84,10 @@ public class AgentReviewResponse {
   @Nullable
   @JsonProperty("recommended_action")
   private String recommendedAction;
+
+  @Nullable
+  @JsonProperty("recommended_visibility")
+  private String recommendedVisibility;
 
   @Nullable
   @JsonProperty("skip_reason")
@@ -86,8 +102,16 @@ public class AgentReviewResponse {
   private String verdict;
 
   @Nullable
+  @JsonProperty("detection_assessments")
+  private List<NoraDetectionResponse> detectionAssessments;
+
+  @Nullable
   @JsonProperty("judgments")
   private List<AgentReviewJudgmentResponse> judgments;
+
+  @Nullable
+  @JsonProperty("next_steps")
+  private List<String> nextSteps;
 
   @Nullable
   @JsonProperty("skip_details")

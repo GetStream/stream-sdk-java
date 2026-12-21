@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
@@ -26,6 +27,10 @@ public class AgentReviewSummaryResponse {
 
   @JsonProperty("status")
   private String status;
+
+  @Nullable
+  @JsonProperty("confidence_level")
+  private String confidenceLevel;
 
   @Nullable
   @JsonProperty("flag_assessment")
@@ -44,6 +49,10 @@ public class AgentReviewSummaryResponse {
   private String moderatorVerdictAgreement;
 
   @Nullable
+  @JsonProperty("original_visibility")
+  private String originalVisibility;
+
+  @Nullable
   @JsonProperty("outcome")
   private String outcome;
 
@@ -52,12 +61,24 @@ public class AgentReviewSummaryResponse {
   private String recommendedAction;
 
   @Nullable
+  @JsonProperty("recommended_visibility")
+  private String recommendedVisibility;
+
+  @Nullable
   @JsonProperty("skip_reason")
   private String skipReason;
 
   @Nullable
   @JsonProperty("verdict")
   private String verdict;
+
+  @Nullable
+  @JsonProperty("detection_assessments")
+  private List<NoraDetectionResponse> detectionAssessments;
+
+  @Nullable
+  @JsonProperty("next_steps")
+  private List<String> nextSteps;
 
   @Nullable
   @JsonProperty("skip_details")
