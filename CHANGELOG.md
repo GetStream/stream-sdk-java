@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [11.7.0](https://github.com/GetStream/stream-sdk-java/compare/11.6.0...11.7.0) (2026-12-21)
+
+
+### Features
+
+* add callTypes to GetDailyDigestResponse ([80752ab](https://github.com/GetStream/stream-sdk-java/commit/80752aba67572c85527fe39060d006e21aab4b38))
+* add contentSha256 to NoraEvidenceItem ([5901242](https://github.com/GetStream/stream-sdk-java/commit/5901242f0849f14e009e60f09fc79053e066fa47))
+* add getCallTypeSessionCounts ([ced3ae6](https://github.com/GetStream/stream-sdk-java/commit/ced3ae6ff86c4ba81cc5fee664bd351d84702027))
+* add includeViewerHidden to ActivityFilterConfig ([d480378](https://github.com/GetStream/stream-sdk-java/commit/d4803786bf3c2a24c87e3752902d7ea16f4cafdb))
+* add joinedAt to RingTargetResponse ([e920f34](https://github.com/GetStream/stream-sdk-java/commit/e920f341487fddd520c8e76b7281618f4c66d812))
+* add model to CallTranscription ([ced3ae6](https://github.com/GetStream/stream-sdk-java/commit/ced3ae6ff86c4ba81cc5fee664bd351d84702027))
+* add next, pagination, prev to QueryChannelsRequest ([4d0198a](https://github.com/GetStream/stream-sdk-java/commit/4d0198a1b10c449964c8898431bc8d59ce302bbf))
+* add next, prev to QueryChannelsResponse ([4d0198a](https://github.com/GetStream/stream-sdk-java/commit/4d0198a1b10c449964c8898431bc8d59ce302bbf))
+* add ringID to GetOrCreateCallResponse ([e920f34](https://github.com/GetStream/stream-sdk-java/commit/e920f341487fddd520c8e76b7281618f4c66d812))
+* add transcoding to CallSettingsRequest ([e920f34](https://github.com/GetStream/stream-sdk-java/commit/e920f341487fddd520c8e76b7281618f4c66d812))
+* add transcoding to CallSettingsResponse ([e920f34](https://github.com/GetStream/stream-sdk-java/commit/e920f341487fddd520c8e76b7281618f4c66d812))
+* add videoDailyDigestCallTypes, videoDailyDigestEnabled to AppResponseFields ([80752ab](https://github.com/GetStream/stream-sdk-java/commit/80752aba67572c85527fe39060d006e21aab4b38))
+* add videoDailyDigestCallTypes, videoDailyDigestEnabled to UpdateAppRequest ([80752ab](https://github.com/GetStream/stream-sdk-java/commit/80752aba67572c85527fe39060d006e21aab4b38))
+
 ## [11.6.0](https://github.com/GetStream/stream-sdk-java/compare/11.5.0...11.6.0) (2026-12-16)
 
 
