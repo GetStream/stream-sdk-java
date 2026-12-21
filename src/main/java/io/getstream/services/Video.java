@@ -619,6 +619,14 @@ public interface Video {
       throws StreamException;
 
   @NotNull
+  public StreamRequest<GetCallTypeSessionCountsResponse> getCallTypeSessionCounts(
+      GetCallTypeSessionCountsRequest request) throws StreamException;
+
+  @NotNull
+  public StreamRequest<GetCallTypeSessionCountsResponse> getCallTypeSessionCounts()
+      throws StreamException;
+
+  @NotNull
   public StreamRequest<GetDailyDigestResponse> getDailyDigest(GetDailyDigestRequest request)
       throws StreamException;
 

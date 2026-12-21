@@ -43,6 +43,10 @@ public class CallTranscription {
   private String language;
 
   @Nullable
+  @JsonProperty("model")
+  private String model;
+
+  @Nullable
   @JsonProperty("translated")
   private Boolean translated;
 }

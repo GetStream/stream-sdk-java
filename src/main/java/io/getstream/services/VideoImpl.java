@@ -1617,6 +1617,25 @@ public class VideoImpl {
   }
 
   @NotNull
+  public StreamRequest<GetCallTypeSessionCountsResponse> getCallTypeSessionCounts(
+      GetCallTypeSessionCountsRequest request) throws StreamException {
+
+    return new StreamRequest<GetCallTypeSessionCountsResponse>(
+        client,
+        "GET",
+        "/api/v2/video/stats/call_type_session_counts",
+        request,
+        null,
+        new TypeReference<GetCallTypeSessionCountsResponse>() {});
+  }
+
+  @NotNull
+  public StreamRequest<GetCallTypeSessionCountsResponse> getCallTypeSessionCounts()
+      throws StreamException {
+    return getCallTypeSessionCounts(new GetCallTypeSessionCountsRequest());
+  }
+
+  @NotNull
   public StreamRequest<GetDailyDigestResponse> getDailyDigest(GetDailyDigestRequest request)
       throws StreamException {
 
