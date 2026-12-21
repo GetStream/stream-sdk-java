@@ -98,6 +98,14 @@ public class SubmitActionRequest {
   private DeleteUserMessagesRequestPayload deleteUserMessages;
 
   @Nullable
+  @JsonProperty("edit_activity")
+  private EditContentRequestPayload editActivity;
+
+  @Nullable
+  @JsonProperty("edit_comment")
+  private EditContentRequestPayload editComment;
+
+  @Nullable
   @JsonProperty("escalate")
   private EscalatePayload escalate;
 
