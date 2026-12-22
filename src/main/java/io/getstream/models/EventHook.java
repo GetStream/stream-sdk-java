@@ -148,6 +148,10 @@ public class EventHook {
   private List<String> eventTypes;
 
   @Nullable
+  @JsonProperty("feed_groups")
+  private List<String> feedGroups;
+
+  @Nullable
   @JsonProperty("callback")
   private AsyncModerationCallbackConfig callback;
 
