@@ -39,7 +39,7 @@ jobs:
           java-version: '17'
       # The runtime classpaths of the published modules, as Gradle resolves them for the release.
       - name: Generate the SBOM
-        uses: GetStream/stream-build-conventions-android/.github/actions/generate-sbom@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
+        uses: GetStream/stream-build-conventions-android/.github/actions/generate-sbom@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
         with:
           output: stream-sdk-java-${{ inputs.tag }}.cdx.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
