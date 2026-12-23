@@ -77,6 +77,10 @@ public class CallSettingsResponse {
   private VideoSettingsResponse video;
 
   @Nullable
+  @JsonProperty("delivery")
+  private DeliverySettingsResponse delivery;
+
+  @Nullable
   @JsonProperty("extra_opts")
   private Map<String, Object> extraOpts;
 

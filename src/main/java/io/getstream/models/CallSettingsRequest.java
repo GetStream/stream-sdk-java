@@ -34,6 +34,10 @@ public class CallSettingsRequest {
   private BroadcastSettingsRequest broadcasting;
 
   @Nullable
+  @JsonProperty("delivery")
+  private DeliverySettingsRequest delivery;
+
+  @Nullable
   @JsonProperty("encryption")
   private EncryptionSettingsRequest encryption;
 
