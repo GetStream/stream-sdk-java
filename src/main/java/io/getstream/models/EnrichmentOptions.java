@@ -46,6 +46,10 @@ public class EnrichmentOptions {
   private Boolean includeScoreVars;
 
   @Nullable
+  @JsonProperty("include_visible_activity_count")
+  private Boolean includeVisibleActivityCount;
+
+  @Nullable
   @JsonProperty("skip_activity")
   private Boolean skipActivity;
 
