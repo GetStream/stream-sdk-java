@@ -12,12 +12,26 @@
  */
 package io.getstream.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.getstream.annotations.Query;
+
 /**
  * Get feed counts Returns the number of activities in a feed, the total number of comments on those
- * activities (including nested replies), and the sum of both. The comment total is cached for a few
- * seconds on large feeds.
+ * activities (including nested replies), and the sum of both. With include_visible_activity_count
+ * it also returns visible_activity_count. The comment total is cached for a few seconds on large
+ * feeds.
  */
 @lombok.Data
 @lombok.Builder
 @lombok.NoArgsConstructor
-public class GetFeedCountsRequest {}
+@lombok.AllArgsConstructor
+public class GetFeedCountsRequest {
+
+  @Query("include_visible_activity_count")
+  @JsonIgnore
+  private Boolean IncludeVisibleActivityCount;
+
+  @Query("user_id")
+  @JsonIgnore
+  private String UserID;
+}

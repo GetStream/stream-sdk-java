@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
 @lombok.Builder
@@ -31,4 +32,8 @@ public class GetFeedCountsResponse {
 
   @JsonProperty("total_count")
   private Integer totalCount;
+
+  @Nullable
+  @JsonProperty("visible_activity_count")
+  private Integer visibleActivityCount;
 }

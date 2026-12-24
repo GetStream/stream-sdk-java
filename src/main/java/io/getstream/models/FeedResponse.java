@@ -72,6 +72,10 @@ public class FeedResponse {
   private String visibility;
 
   @Nullable
+  @JsonProperty("visible_activity_count")
+  private Integer visibleActivityCount;
+
+  @Nullable
   @JsonProperty("filter_tags")
   private List<String> filterTags;
 
