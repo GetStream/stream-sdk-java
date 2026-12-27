@@ -84,6 +84,9 @@ public class TokenBuilder {
   }
 
   public static String createCallToken(@NotNull String apiSecret, @NotNull CallTokenClaims claims) {
+    if (claims.getUserID() == null || claims.getUserID().isBlank()) {
+      throw new IllegalArgumentException("userId is required");
+    }
     var key = Keys.hmacShaKeyFor(apiSecret.getBytes(StandardCharsets.UTF_8));
 
     return Jwts.builder()

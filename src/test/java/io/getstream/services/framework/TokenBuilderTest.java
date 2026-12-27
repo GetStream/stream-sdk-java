@@ -4,11 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.getstream.models.framework.CallTokenClaims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
@@ -24,6 +26,15 @@ public class TokenBuilderTest {
     var builder = new TokenBuilder(SECRET);
     assertThrows(IllegalArgumentException.class, () -> builder.createToken(userId));
     assertThrows(IllegalArgumentException.class, () -> builder.createToken(userId, 3600));
+  }
+
+  @ParameterizedTest
+  @NullSource
+  @ValueSource(strings = {"", "  "})
+  void createCallTokenRejectsMissingUserId(String userId) {
+    var builder = new TokenBuilder(SECRET);
+    var claims = new CallTokenClaims(userId, "admin", List.of("default:abc"), 3600);
+    assertThrows(IllegalArgumentException.class, () -> builder.createCallToken(claims));
   }
 
   @Test
