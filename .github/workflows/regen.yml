@@ -41,7 +41,7 @@ jobs:
       statuses: read
     steps:
       - id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: Iv23lioh9qYGjBIp9nsK
           private-key: ${{ secrets.SDK_BOT_PRIVATE_KEY }}
@@ -49,7 +49,7 @@ jobs:
           permission-pull-requests: write
       # Read-only, for the generator on the chat release and the protocol release list.
       - id: read
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: Iv23lioh9qYGjBIp9nsK
           private-key: ${{ secrets.SDK_BOT_PRIVATE_KEY }}
@@ -65,7 +65,7 @@ jobs:
         with:
           distribution: 'corretto'
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Regenerate and open the PR
         id: regen
         env:
@@ -303,7 +303,7 @@ jobs:
       - id: late
         if: ${{ !cancelled() && steps.regen.outputs.note != '' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: Iv23lioh9qYGjBIp9nsK
           private-key: ${{ secrets.SDK_BOT_PRIVATE_KEY }}
