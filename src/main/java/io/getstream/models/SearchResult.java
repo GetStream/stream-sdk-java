@@ -13,6 +13,7 @@
 package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 @lombok.Data
@@ -20,6 +21,10 @@ import org.jetbrains.annotations.Nullable;
 @lombok.NoArgsConstructor
 @lombok.AllArgsConstructor
 public class SearchResult {
+
+  @Nullable
+  @JsonProperty("matched_terms")
+  private List<String> matchedTerms;
 
   @Nullable
   @JsonProperty("message")
