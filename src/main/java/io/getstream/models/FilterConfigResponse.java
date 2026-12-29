@@ -27,6 +27,10 @@ public class FilterConfigResponse {
   private List<String> llmLabels;
 
   @Nullable
+  @JsonProperty("nora_manual_review_filter")
+  private Boolean noraManualReviewFilter;
+
+  @Nullable
   @JsonProperty("ai_image_labels")
   private List<String> aiImageLabels;
 
