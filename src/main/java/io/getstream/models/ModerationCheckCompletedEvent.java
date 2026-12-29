@@ -14,6 +14,7 @@ package io.getstream.models;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,6 +49,10 @@ public class ModerationCheckCompletedEvent {
   @Nullable
   @JsonProperty("received_at")
   private Date receivedAt;
+
+  @Nullable
+  @JsonProperty("image_checks")
+  private List<ImageCheckResponse> imageChecks;
 
   @Nullable
   @JsonProperty("moderation_payload")

@@ -44,6 +44,10 @@ public class CheckResponse {
   private String taskID;
 
   @Nullable
+  @JsonProperty("image_checks")
+  private List<ImageCheckResponse> imageChecks;
+
+  @Nullable
   @JsonProperty("intent_scores")
   private List<IntentScoreResponse> intentScores;
 
