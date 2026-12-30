@@ -41,4 +41,8 @@ public class AIVideoConfig {
   @Nullable
   @JsonProperty("rules")
   private List<AWSRekognitionRule> rules;
+
+  @Nullable
+  @JsonProperty("llm_config")
+  private LLMConfig llmConfig;
 }

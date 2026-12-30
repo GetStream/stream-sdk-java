@@ -49,4 +49,8 @@ public class AIVideoConfigRequest {
   @Nullable
   @JsonProperty("keyframe_config")
   private KeyframeConfigRequest keyframeConfig;
+
+  @Nullable
+  @JsonProperty("llm_config")
+  private LLMConfig llmConfig;
 }
