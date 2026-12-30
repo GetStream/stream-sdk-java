@@ -118,6 +118,10 @@ public class RuleBuilderCondition {
   private OCRContentParameters ocrContentParams;
 
   @Nullable
+  @JsonProperty("split_message_params")
+  private SplitMessageParameters splitMessageParams;
+
+  @Nullable
   @JsonProperty("text_content_params")
   private TextContentParameters textContentParams;
 
