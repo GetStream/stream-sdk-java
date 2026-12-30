@@ -63,6 +63,14 @@ public class GetAgentReviewStatusResponse {
   private String lastError;
 
   @Nullable
+  @JsonProperty("stats_pending")
+  private Boolean statsPending;
+
+  @Nullable
+  @JsonProperty("daily")
+  private List<AgentReviewDayResponse> daily;
+
+  @Nullable
   @JsonProperty("tasks")
   private List<AgentReviewTaskStatusResponse> tasks;
 
