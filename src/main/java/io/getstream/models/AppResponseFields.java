@@ -25,6 +25,9 @@ import org.jetbrains.annotations.Nullable;
 @lombok.AllArgsConstructor
 public class AppResponseFields {
 
+  @JsonProperty("ai_moderation_enabled")
+  private Boolean aiModerationEnabled;
+
   @JsonProperty("allow_multi_user_devices")
   private Boolean allowMultiUserDevices;
 

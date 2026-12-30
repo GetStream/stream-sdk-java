@@ -27,6 +27,10 @@ import org.jetbrains.annotations.Nullable;
 public class UpdateMessagePartialRequest {
 
   @Nullable
+  @JsonProperty("force_moderation")
+  private Boolean forceModeration;
+
+  @Nullable
   @JsonProperty("skip_enrich_url")
   private Boolean skipEnrichUrl;
 
