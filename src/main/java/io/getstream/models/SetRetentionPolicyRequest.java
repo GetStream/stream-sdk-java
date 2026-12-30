@@ -20,7 +20,10 @@ import org.jetbrains.annotations.Nullable;
  * &#39;inactive-channels-by-type&#39; policy sets the &#39;max_age_hours&#39; rule of the channel
  * type given by &#39;channel_type&#39;, which overrides &#39;inactive-channels&#39; for that type;
  * the &#39;old-messages-by-type&#39; policy does the same for &#39;old-messages&#39;. Their
- * response carries the saved rule in &#39;channel_type_rule&#39;. Server-side only.
+ * response carries the saved rule in &#39;channel_type_rule&#39;. Set &#39;skip_notification&#39;
+ * (allowed only for &#39;inactive-channels-by-type&#39; on channel_type &#39;agent&#39;) to
+ * suppress the admin warning email on initial automated default provisioning or an idempotent retry
+ * with the same max_age_hours. Server-side only.
  */
 @lombok.Data
 @lombok.Builder
@@ -37,4 +40,8 @@ public class SetRetentionPolicyRequest {
   @Nullable
   @JsonProperty("channel_type")
   private String channelType;
+
+  @Nullable
+  @JsonProperty("skip_notification")
+  private Boolean skipNotification;
 }
