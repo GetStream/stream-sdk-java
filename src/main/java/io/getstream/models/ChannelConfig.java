@@ -68,6 +68,9 @@ public class ChannelConfig {
   @JsonProperty("polls")
   private Boolean polls;
 
+  @JsonProperty("promote_on_last_moderator_leave")
+  private Boolean promoteOnLastModeratorLeave;
+
   @JsonProperty("push_notifications")
   private Boolean pushNotifications;
 
