@@ -93,6 +93,10 @@ public class UpdateChannelTypeRequest {
   private Boolean polls;
 
   @Nullable
+  @JsonProperty("promote_on_last_moderator_leave")
+  private Boolean promoteOnLastModeratorLeave;
+
+  @Nullable
   @JsonProperty("push_level")
   private String pushLevel;
 
