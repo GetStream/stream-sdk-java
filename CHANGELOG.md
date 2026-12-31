@@ -2,6 +2,50 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [11.8.0](https://github.com/GetStream/stream-sdk-java/compare/11.7.0...11.8.0) (2026-12-31)
+
+
+### Features
+
+* add aiModerationEnabled to AppResponseFields ([1e7d174](https://github.com/GetStream/stream-sdk-java/commit/1e7d174b9525aa0abb7a9625a9841ded0902b2e9))
+* add confidenceLevel, detectionAssessments, investigation, nextSteps, originalVisibility, recommendedVisibility to AgentReviewResponse ([590a04d](https://github.com/GetStream/stream-sdk-java/commit/590a04d13a4b82a3b56455d1cb3d964250dcfb93))
+* add confidenceLevel, detectionAssessments, nextSteps, originalVisibility, recommendedVisibility to AgentReviewSummaryResponse ([590a04d](https://github.com/GetStream/stream-sdk-java/commit/590a04d13a4b82a3b56455d1cb3d964250dcfb93))
+* add daily, statsPending to GetAgentReviewStatusResponse ([79fedd2](https://github.com/GetStream/stream-sdk-java/commit/79fedd234924c96625ef38cc071a5fe38abc1422))
+* add delivery to CallSettingsRequest ([aec1bfc](https://github.com/GetStream/stream-sdk-java/commit/aec1bfcf0cc95bc081c7f32d91925f24d17e838b))
+* add delivery to CallSettingsResponse ([aec1bfc](https://github.com/GetStream/stream-sdk-java/commit/aec1bfcf0cc95bc081c7f32d91925f24d17e838b))
+* add editActivity, editComment to SubmitActionRequest ([69ee507](https://github.com/GetStream/stream-sdk-java/commit/69ee507266b5c9a64ac19697ba842cff713dfc93))
+* add feedGroups to EventHook ([0f38d7d](https://github.com/GetStream/stream-sdk-java/commit/0f38d7d1370e040686ddc69b3f32a93dece545f0))
+* add forceModeration to UpdateMessagePartialRequest ([1e7d174](https://github.com/GetStream/stream-sdk-java/commit/1e7d174b9525aa0abb7a9625a9841ded0902b2e9))
+* add forceModeration to UpdateMessageRequest ([1e7d174](https://github.com/GetStream/stream-sdk-java/commit/1e7d174b9525aa0abb7a9625a9841ded0902b2e9))
+* add imageChecks to CheckResponse ([3acc72c](https://github.com/GetStream/stream-sdk-java/commit/3acc72cb474a197cdac2c8948efc98c2727782f6))
+* add imageChecks to ModerationCheckCompletedEvent ([3acc72c](https://github.com/GetStream/stream-sdk-java/commit/3acc72cb474a197cdac2c8948efc98c2727782f6))
+* add includeVisibleActivityCount to EnrichmentOptions ([5312726](https://github.com/GetStream/stream-sdk-java/commit/5312726d6ffdd23b6bf8b06272a91db47e2fa36d))
+* add includeVisibleActivityCount, userID to getFeedCounts ([5312726](https://github.com/GetStream/stream-sdk-java/commit/5312726d6ffdd23b6bf8b06272a91db47e2fa36d))
+* add llmConfig to AIImageConfig ([3acc72c](https://github.com/GetStream/stream-sdk-java/commit/3acc72cb474a197cdac2c8948efc98c2727782f6))
+* add llmConfig to AIVideoConfig ([2c67b01](https://github.com/GetStream/stream-sdk-java/commit/2c67b0182b257f4c87d1fd10c9a1de4aca8928e7))
+* add llmConfig to AIVideoConfigRequest ([2c67b01](https://github.com/GetStream/stream-sdk-java/commit/2c67b0182b257f4c87d1fd10c9a1de4aca8928e7))
+* add llmConfig to AIVideoConfigResponse ([2c67b01](https://github.com/GetStream/stream-sdk-java/commit/2c67b0182b257f4c87d1fd10c9a1de4aca8928e7))
+* add matchedTerms to SearchResult ([5a828f0](https://github.com/GetStream/stream-sdk-java/commit/5a828f0c1e6f4971d5568fd170fab11139bb3beb))
+* add noraManualReviewFilter to FilterConfigResponse ([3acc72c](https://github.com/GetStream/stream-sdk-java/commit/3acc72cb474a197cdac2c8948efc98c2727782f6))
+* add promoteOnLastModeratorLeave to ChannelConfig ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to ChannelConfigWithInfo ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to ChannelTypeConfig ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to CreateChannelTypeRequest ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to CreateChannelTypeResponse ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to GetChannelTypeResponse ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to UpdateChannelTypeRequest ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add promoteOnLastModeratorLeave to UpdateChannelTypeResponse ([303eb57](https://github.com/GetStream/stream-sdk-java/commit/303eb5783da76738214f3b91b044af05a99c8f4a))
+* add skipNotification to SetRetentionPolicyRequest ([2c67b01](https://github.com/GetStream/stream-sdk-java/commit/2c67b0182b257f4c87d1fd10c9a1de4aca8928e7))
+* add splitMessageParams to RuleBuilderCondition ([79fedd2](https://github.com/GetStream/stream-sdk-java/commit/79fedd234924c96625ef38cc071a5fe38abc1422))
+* add visibleActivityCount to FeedResponse ([5312726](https://github.com/GetStream/stream-sdk-java/commit/5312726d6ffdd23b6bf8b06272a91db47e2fa36d))
+* add visibleActivityCount to FeedSuggestionResponse ([5312726](https://github.com/GetStream/stream-sdk-java/commit/5312726d6ffdd23b6bf8b06272a91db47e2fa36d))
+* add visibleActivityCount to GetFeedCountsResponse ([5312726](https://github.com/GetStream/stream-sdk-java/commit/5312726d6ffdd23b6bf8b06272a91db47e2fa36d))
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a call token ([#288](https://github.com/GetStream/stream-sdk-java/issues/288)) ([8939fe9](https://github.com/GetStream/stream-sdk-java/commit/8939fe9e43da3fa9d0fcc9b47dc9f56efff4668e))
+
 ## [11.7.0](https://github.com/GetStream/stream-sdk-java/compare/11.6.0...11.7.0) (2026-12-21)
 
 
